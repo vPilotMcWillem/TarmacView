@@ -1,4 +1,6 @@
 PilotLook.ini|-1
 PilotLook_debug.log|-1
 README.md|3983151831
+changelog.txt|677469344
+readme.txt|2905004448
 modules/pilotlook_core.lua|144504355
