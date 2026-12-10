@@ -2,6 +2,16 @@
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
+## Screenshots
+
+| Straight ahead | Steering left: the view turns into the turn |
+|---|---|
+| ![Straight ahead](docs/straight.jpg) | ![Steering left](docs/turn_left.jpg) |
+
+Settings window (FlyWithLua Macros → "PilotLook: settings"):
+
+![Settings window](docs/settings.png)
+
 ## Installation
 
 Copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
