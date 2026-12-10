@@ -4,6 +4,8 @@ FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the
 
 ## Screenshots
 
+![PilotLook](docs/pilotlook_banner.png)
+
 | Steering left | Straight ahead | Steering right |
 |---|---|---|
 | ![Steering left](docs/view_turned_left.jpg) | ![Straight ahead](docs/view_straight_ahead.jpg) | ![Steering right](docs/view_turned_right.jpg) |
