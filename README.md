@@ -2,8 +2,6 @@
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
-## Screenshots
-
 ![PilotLook](docs/pilotlook_banner.png)
 
 The screenshots show the default maximum view angle of 15°. It is adjustable up to 35° in the settings window.
