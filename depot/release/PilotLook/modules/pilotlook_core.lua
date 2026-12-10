@@ -5,7 +5,7 @@
 -- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "PilotLook: settings"
 -- Loaded by Scripts/PilotLook.lua. This file: Scripts/PilotLook/modules/pilotlook_core.lua
 -- (kept up to date by SkunkCrafts Updater). Files in Scripts/PilotLook/: PilotLook.ini, PilotLook_debug.log, README.md
-local VERSION = "2.1"
+local VERSION = "2.1.1"
 
 -- ---------------------------------------------------------------------------
 -- Folder and files
@@ -22,7 +22,7 @@ local LOG_FILE = BASE .. "PilotLook_debug.log"
 -- ---------------------------------------------------------------------------
 local DEFAULTS = {
     enabled        = true,   -- master switch
-    max_deg        = 15,     -- maximum view angle at full deflection (degrees)
+    max_deg        = 15,     -- maximum view angle at full deflection (degrees, 0..35)
     curve          = 1.0,    -- 1 = linear, higher = calmer around center
     smooth_sec     = 0.35,   -- how smoothly the view follows (higher = slower)
     deadzone       = 0.04,   -- ignore noise (0..1)
@@ -99,6 +99,7 @@ local function save_ini()
 end
 
 if not load_ini() then save_ini() end
+cfg.max_deg = math.max(0, math.min(35, cfg.max_deg))
 
 -- ---------------------------------------------------------------------------
 -- Datarefs (looked up once, cached)
@@ -344,7 +345,7 @@ local function build_inner()
     imgui.Separator()
     check("Enabled", "enabled")
     imgui.TextUnformatted("Turning")
-    slider("Max angle (deg)", "max_deg", 0, 45, "%.0f")
+    slider("Max angle (deg)", "max_deg", 0, 35, "%.0f")
     slider("Curve (1 = linear)", "curve", 0.5, 3, "%.2f")
     slider("Follow speed (s, higher = slower)", "smooth_sec", 0, 2, "%.2f")
     slider("Deadzone", "deadzone", 0, 0.3, "%.2f")
