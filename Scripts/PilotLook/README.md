@@ -1,4 +1,4 @@
-# PilotLook 2.0
+# PilotLook 2.1
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
@@ -6,16 +6,22 @@ FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the
 
 ```
 X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
-├── PilotLook.lua            <- the script (in the main Scripts folder)
+├── PilotLook.lua                 <- small loader (in the main Scripts folder)
 └── PilotLook/
-    ├── PilotLook.ini        <- settings
-    ├── PilotLook_debug.log  <- debug log (only filled when debug is on)
+    ├── modules/pilotlook_core.lua <- the script
+    ├── PilotLook.ini             <- settings
+    ├── PilotLook_debug.log       <- debug log
+    ├── skunkcrafts_updater.cfg   <- SkunkCrafts Updater
     └── README.md
 ```
 
 - Requires FlyWithLua NG (X-Plane 12).
 - The script sits in the main `Scripts` folder, so it also loads when FlyWithLua loads the root folder only (`EnableScriptSubfolders = 0`).
-- Keep the `PilotLook` folder: it holds the settings and the log.
+- Keep the `PilotLook` folder: it holds the script, the settings and the log.
+
+## Updates (SkunkCrafts Updater)
+
+PilotLook is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as **PilotLook** and updates the `PilotLook` folder. Your `PilotLook.ini` and `PilotLook_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/PilotLook.lua` does not change between versions.
 
 ## What it does
 
@@ -78,5 +84,6 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 ## Changes
 
+- **2.1:** SkunkCrafts Updater support; the script moved to `PilotLook/modules/`, `Scripts/PilotLook.lua` is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
 - **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - **1.0:** X-Camera with Script ID 77 only, yaw axis only.

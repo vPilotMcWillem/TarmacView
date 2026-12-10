@@ -1,0 +1,89 @@
+# PilotLook 2.1
+
+FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
+
+## Installation
+
+```
+X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
+├── PilotLook.lua                 <- small loader (in the main Scripts folder)
+└── PilotLook/
+    ├── modules/pilotlook_core.lua <- the script
+    ├── PilotLook.ini             <- settings
+    ├── PilotLook_debug.log       <- debug log
+    ├── skunkcrafts_updater.cfg   <- SkunkCrafts Updater
+    └── README.md
+```
+
+- Requires FlyWithLua NG (X-Plane 12).
+- The script sits in the main `Scripts` folder, so it also loads when FlyWithLua loads the root folder only (`EnableScriptSubfolders = 0`).
+- Keep the `PilotLook` folder: it holds the script, the settings and the log.
+
+## Updates (SkunkCrafts Updater)
+
+PilotLook is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as **PilotLook** and updates the `PilotLook` folder. Your `PilotLook.ini` and `PilotLook_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/PilotLook.lua` does not change between versions.
+
+## What it does
+
+- **Steering input:** the largest deflection of three sources:
+  1. **Yaw axis:** pedals, twist stick, or any other device set up as yaw in X-Plane.
+  2. **Tiller axis:** every axis assigned as *Nosewheel Tiller* in X-Plane. The script looks for it again every 2 s.
+  3. **Nosewheel angle:** the actual steering angle of the wheel, divided by the aircraft's maximum steering angle. This also covers aircraft-specific tillers, the keyboard and taxi plugins.
+- **Camera:**
+  - **Standard X-Plane 3D cockpit view:** works without any setup. The script only adds its own small turn to the view heading (`pilots_head_psi`) and takes it away again.
+  - **X-Camera:** on a camera with the configured *Script ID* (default 77), via the X-Camera offset.
+  - **VR:** on by default (`use_vr`). The turn is applied to the base view and your headset look is added on top. Some people get motion sick from an artificial view turn in VR; switch **Also in VR** off, or use a smaller max angle and a higher follow speed value.
+    > **VR has not been tested yet.** Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the `mode` lines from `PilotLook_debug.log`.
+    > **VR has not been tested yet.** Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the `mode` lines from `PilotLook_debug.log`.
+  - **Mouse look, TrackIR, OpenTrack, Tobii or switching views:** as soon as something else moves the head, PilotLook backs off briefly. It then turns again from that new position.
+- **Runway:** above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes `actaxi/on_runway`, the script uses that as well.
+- **Only on the ground:** on by default.
+
+## Settings
+
+Menu **Plugins → FlyWithLua → FlyWithLua Macros → "PilotLook: settings"**.
+You can also bind a key or button to the command `FlyWithLua/PilotLook/toggle_settings`.
+
+| Setting (INI) | Default | Meaning |
+|---|---|---|
+| `enabled` | true | Master switch |
+| `max_deg` | 15 | Maximum view angle at full deflection (degrees) |
+| `curve` | 1.0 | 1 = linear; higher = calmer around center, stronger at full deflection |
+| `smooth_sec` | 0.35 | Follow speed in seconds; higher = slower and softer |
+| `deadzone` | 0.04 | Ignore small deflections |
+| `invert` | false | Reverse turn direction |
+| `only_on_ground` | true | Only on the ground |
+| `runway_kt` | 35 | Above this ground speed `runway_deg` applies |
+| `runway_deg` | 0 | View angle on the runway |
+| `back_delay_s` | 2 | Seconds after the runway before the full angle returns |
+| `use_yaw` | true | Source: yaw axis |
+| `use_tiller` | true | Source: tiller axis |
+| `use_wheel` | true | Source: nosewheel angle |
+| `use_standard` | true | Turn the standard 3D cockpit view |
+| `use_vr` | true | Also turn the view in VR |
+| `yield_s` | 1.0 | How long PilotLook backs off when something else moves the head |
+| `use_xcamera` | true | Use the X-Camera offset |
+| `xcamera_id` | 77 | X-Camera *Script ID* |
+| `debug` | true | Write debug lines to `PilotLook_debug.log` |
+
+The window saves the settings with **Save** and when it closes. **Defaults** resets everything. You can also edit `PilotLook.ini` by hand; reload the FlyWithLua scripts afterwards.
+
+## Debug log
+
+With **Debug log** on, the script writes `PilotLook_debug.log`:
+- every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
+- mode changes (standard view, VR, X-Camera, yield, other view);
+- the number of tiller axes and steering gears found;
+- errors.
+
+The debug log is on by default. The log starts fresh every session. A script error also ends up in `X-Plane 12/Log.txt`.
+
+## Performance
+
+All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
+
+## Changes
+
+- **2.1:** SkunkCrafts Updater support; the script moved to `PilotLook/modules/`, `Scripts/PilotLook.lua` is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
+- **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
+- **1.0:** X-Camera with Script ID 77 only, yaw axis only.
