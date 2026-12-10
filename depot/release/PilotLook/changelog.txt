@@ -1,5 +1,8 @@
 PilotLook changelog
 
+2.1.1 (2026-12-10)
+- Max angle adjustable from 0 to 35 degrees (default 15).
+
 2.1 (2026-12-10)
 - SkunkCrafts Updater support (readme and changelog shown in the updater).
 - The script moved to PilotLook/modules/pilotlook_core.lua; Scripts/PilotLook.lua is now a small loader.
