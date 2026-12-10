@@ -82,3 +82,7 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 - **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - **1.0:** X-Camera with Script ID 77 only, yaw axis only.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
