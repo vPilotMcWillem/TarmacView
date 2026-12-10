@@ -31,9 +31,8 @@ WHAT IT DOES
   3. Nosewheel angle: the actual steering angle of the wheel, divided by the aircraft's maximum steering angle. This also covers aircraft-specific tillers, the keyboard and taxi plugins.
 - Camera:
   - Standard X-Plane 3D cockpit view: works without any setup. The script only adds its own small turn to the view heading (pilots_head_psi) and takes it away again.
-  - X-Camera: on a camera with the configured *Script ID* (default 77), via the X-Camera offset.
+  - X-Camera (option, on by default): switch it on or off with the X-Camera checkbox in the settings window, or use_xcamera in PilotLook.ini. On: PilotLook turns the view on an X-Camera camera with the configured Script ID (default 77), via the X-Camera offset. Off: PilotLook does not use the X-Camera offset.
   - VR: on by default (use_vr). The turn is applied to the base view and your headset look is added on top. Some people get motion sick from an artificial view turn in VR; switch Also in VR off, or use a smaller max angle and a higher follow speed value.
-    VR has not been tested yet. Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from PilotLook_debug.log.
     VR has not been tested yet. Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from PilotLook_debug.log.
   - Mouse look, TrackIR, OpenTrack, Tobii or switching views: as soon as something else moves the head, PilotLook backs off briefly. It then turns again from that new position.
 - Runway: above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes actaxi/on_runway, the script uses that as well.
@@ -61,7 +60,7 @@ You can also bind a key or button to the command FlyWithLua/PilotLook/toggle_set
   use_standard  -  true  -  Turn the standard 3D cockpit view
   use_vr  -  true  -  Also turn the view in VR
   yield_s  -  1.0  -  How long PilotLook backs off when something else moves the head
-  use_xcamera  -  true  -  Use the X-Camera offset
+  use_xcamera  -  true  -  Use the X-Camera offset (on / off)
   xcamera_id  -  77  -  X-Camera *Script ID*
   debug  -  true  -  Write debug lines to PilotLook_debug.log
 
