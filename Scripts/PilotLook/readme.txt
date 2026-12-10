@@ -77,6 +77,17 @@ With Debug log on, the script writes PilotLook_debug.log:
 
 The debug log is on by default. The log starts fresh every session. A script error also ends up in X-Plane 12/Log.txt.
 
+SUPPORT
+
+Questions, problems or ideas: open an issue on GitHub:
+https://github.com/vPilotMcWillem/PilotLook/issues
+
+Please include:
+- your X-Plane version and aircraft;
+- your controls (pedals, twist stick, tiller) and camera (standard view, X-Camera, VR, head tracking);
+- what you expected and what happened;
+- the file Scripts/PilotLook/PilotLook_debug.log (the debug log is on by default).
+
 PERFORMANCE
 
 All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
