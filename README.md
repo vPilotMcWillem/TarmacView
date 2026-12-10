@@ -6,7 +6,7 @@ FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the
 
 | Straight ahead | Steering left: the view turns into the turn |
 |---|---|
-| ![Straight ahead](docs/straight.jpg) | ![Steering left](docs/turn_left.jpg) |
+| ![Straight ahead](docs/view_straight_ahead.jpg) | ![Steering left](docs/view_turned_left.jpg) |
 
 Settings window (FlyWithLua Macros → "PilotLook: settings"):
 
