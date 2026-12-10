@@ -279,15 +279,19 @@ local function frame_inner()
         end
         if now < yield_until then
             set_mode("yield")
-            last_written = psi
+            if applied ~= 0 then last_written = psi end
             return
         end
         set_mode(vr and "vr" or "standard view")
         smooth(compute_target(now), dt)
-        local new_psi = psi - applied + current
-        dr_psi[0] = new_psi
-        applied = current
-        last_written = new_psi
+        if math.abs(current) < 0.01 then current = 0 end
+        -- only write when our own offset changes; otherwise leave the view to the user
+        if math.abs(current - applied) > 0.01 or (current == 0 and applied ~= 0) then
+            local new_psi = psi - applied + current
+            dr_psi[0] = new_psi
+            applied = current
+            last_written = (applied ~= 0) and new_psi or nil
+        end
     else
         current = 0
         head_reset()
