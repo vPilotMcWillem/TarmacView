@@ -5,7 +5,7 @@
 -- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "TarmacView: settings"
 -- Loaded by Scripts/TarmacView.lua. This file: Scripts/TarmacView/modules/tarmacview_core.lua
 -- (kept up to date by SkunkCrafts Updater). Files in Scripts/TarmacView/: TarmacView.ini, TarmacView_debug.log, README.md
-local VERSION = "2.1.1"
+local VERSION = "2.2"
 
 -- ---------------------------------------------------------------------------
 -- Folder and files
@@ -34,8 +34,10 @@ local DEFAULTS = {
     use_yaw        = true,   -- source: yaw axis (pedals, twist stick)
     use_tiller     = true,   -- source: axis/axes assigned as tiller
     use_wheel      = true,   -- source: actual nosewheel angle
+    use_turn       = true,   -- source: actual turn rate of the aircraft (automatic, any steering)
+    turn_full_dps  = 12,     -- turn rate (deg/s) that gives the full angle
     use_standard   = true,   -- turn the standard 3D cockpit view (without X-Camera)
-    use_vr         = true,   -- also turn the view in VR (headset look is added on top)
+    use_vr         = false,  -- also turn the view in VR (off: in VR you turn your own head)
     use_xcamera    = true,   -- use the X-Camera offset
     xcamera_id     = 77,     -- X-Camera Script ID
     yield_s        = 1.0,    -- back off when something else moves the head (seconds)
@@ -117,6 +119,7 @@ local dr_reverse  = dataref_table("sim/joystick/joystick_axis_reverse")
 local dr_steer    = dataref_table("sim/flightmodel2/gear/tire_steer_actual_deg")
 local dr_steers   = dataref_table("sim/aircraft/overflow/acf_gear_steers")
 local dr_steermax = dataref_table("sim/aircraft/gear/acf_nw_steerdeg1")
+local dr_yawrate  = dataref_table("sim/flightmodel/position/R")
 local dr_ground   = dataref_table("sim/flightmodel/failures/onground_any")
 local dr_gs       = dataref_table("sim/flightmodel/position/groundspeed")
 local dr_psi      = dataref_table("sim/graphics/view/pilots_head_psi")
@@ -171,7 +174,7 @@ end
 -- ---------------------------------------------------------------------------
 local function pick(a, b) if math.abs(b) > math.abs(a) then return b end return a end
 
-local dbg = { yaw = 0, tiller = 0, wheel = 0 }
+local dbg = { yaw = 0, tiller = 0, wheel = 0, turn = 0 }
 
 local function steer_input()
     local r = 0
@@ -189,10 +192,13 @@ local function steer_input()
         if math.abs(wheel) > cfg.deadzone then t = math.abs(t) * (wheel > 0 and 1 or -1) end
         til = pick(til, t)
     end
-    dbg.yaw, dbg.tiller, dbg.wheel = yaw, til, wheel
+    -- actual turn of the aircraft: works with any steering (differential brakes, tug, taxi plugins)
+    local turn = (cfg.turn_full_dps > 0.1) and dr_yawrate[0] / cfg.turn_full_dps or 0
+    dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn = yaw, til, wheel, turn
     if cfg.use_yaw then r = pick(r, yaw) end
     if cfg.use_tiller then r = pick(r, til) end
     if cfg.use_wheel then r = pick(r, wheel) end
+    if cfg.use_turn then r = pick(r, turn) end
     if r > 1 then r = 1 elseif r < -1 then r = -1 end
     return r
 end
@@ -302,8 +308,8 @@ local function frame_inner()
 
     if cfg.debug and now >= next_dbg then
         next_dbg = now + 1
-        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f gs=%.0fkt ground=%d rwy=%s angle=%+.1f",
-            mode, dbg.yaw, dbg.tiller, dbg.wheel, dr_gs[0] * MS_TO_KT, dr_ground[0],
+        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d rwy=%s angle=%+.1f",
+            mode, dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
             tostring(dbg_rwy), current))
     end
 end
@@ -361,8 +367,10 @@ local function build_inner()
     check("Yaw axis (pedals, twist)", "use_yaw")
     check("Tiller axis", "use_tiller")
     check("Nosewheel angle", "use_wheel")
-    imgui.TextUnformatted(string.format("  now: yaw %+.2f  tiller %+.2f  wheel %+.2f",
-        dbg.yaw, dbg.tiller, dbg.wheel))
+    check("Actual turn rate (automatic)", "use_turn")
+    slider("Turn rate for full angle (deg/s)", "turn_full_dps", 3, 30, "%.0f")
+    imgui.TextUnformatted(string.format("  now: yaw %+.2f  tiller %+.2f  wheel %+.2f  turn %+.2f",
+        dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn))
     imgui.Separator()
     imgui.TextUnformatted("Camera")
     check("Standard 3D cockpit view", "use_standard")
@@ -404,7 +412,7 @@ end
 
 function tarmacview_show()
     if wnd then return end
-    wnd = float_wnd_create(430, 640, 1, true)
+    wnd = float_wnd_create(430, 690, 1, true)
     float_wnd_set_title(wnd, "TarmacView " .. VERSION)
     float_wnd_set_imgui_builder(wnd, "tarmacview_build")
     float_wnd_set_onclose(wnd, "tarmacview_onclose")

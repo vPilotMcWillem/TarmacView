@@ -31,15 +31,16 @@ TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcraf
 
 ## What it does
 
-- **Steering input:** the largest deflection of three sources:
+- **Steering input:** the largest deflection of four sources:
   1. **Yaw axis:** pedals, twist stick, or any other device set up as yaw in X-Plane.
   2. **Tiller axis:** every axis assigned as *Nosewheel Tiller* in X-Plane. The script looks for it again every 2 s.
   3. **Nosewheel angle:** the actual steering angle of the wheel, divided by the aircraft's maximum steering angle. This also covers aircraft-specific tillers, the keyboard and taxi plugins.
+  4. **Actual turn rate (automatic):** how fast the aircraft really turns, in degrees per second. No axis or setup needed: the view also follows when you steer with differential braking, a pushback tug, a taxi plugin or anything else that turns the aircraft. At the turn rate set in *Turn rate for full angle* (default 12°/s) the view reaches the max angle; slower turns give a smaller angle.
 - **Camera:**
   - **Standard X-Plane 3D cockpit view:** works without any setup. The script only adds its own small turn to the view heading (`pilots_head_psi`) and takes it away again.
   - **X-Camera (option, on by default):** switch it on or off with the **X-Camera** checkbox in the settings window, or `use_xcamera` in `TarmacView.ini`. On: TarmacView turns the view on an X-Camera camera with the configured *Script ID* (default 77), via the X-Camera offset. Off: TarmacView does not use the X-Camera offset.
-  - **VR:** on by default (`use_vr`). The turn is applied to the base view and your headset look is added on top. Some people get motion sick from an artificial view turn in VR; switch **Also in VR** off, or use a smaller max angle and a higher follow speed value.
-    > **VR has not been tested yet.** Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the `mode` lines from `TarmacView_debug.log`.
+  - **VR:** off by default (`use_vr`). In VR you simply turn your own head to look into the turn, and an artificial view turn makes many people motion sick. If you still want it, switch on **Also in VR**: the turn is applied to the base view and your headset look is added on top. Start with a small max angle and a higher follow speed value.
+    > **VR has not been tested yet.** If you try it, feedback is very welcome: please open an issue with your headset, whether the view turns, and the `mode` lines from `TarmacView_debug.log`.
   - **Mouse look, TrackIR, OpenTrack, Tobii or switching views:** as soon as something else moves the head, TarmacView backs off briefly. It then turns again from that new position.
 - **Runway:** above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes `actaxi/on_runway`, the script uses that as well.
 - **Only on the ground:** on by default.
@@ -64,8 +65,10 @@ You can also bind a key or button to the command `FlyWithLua/TarmacView/toggle_s
 | `use_yaw` | true | Source: yaw axis |
 | `use_tiller` | true | Source: tiller axis |
 | `use_wheel` | true | Source: nosewheel angle |
+| `use_turn` | true | Source: actual turn rate of the aircraft (automatic) |
+| `turn_full_dps` | 12 | Turn rate (deg/s) that gives the full angle (3..30) |
 | `use_standard` | true | Turn the standard 3D cockpit view |
-| `use_vr` | true | Also turn the view in VR |
+| `use_vr` | false | Also turn the view in VR |
 | `yield_s` | 1.0 | How long TarmacView backs off when something else moves the head |
 | `use_xcamera` | true | Use the X-Camera offset (on / off) |
 | `xcamera_id` | 77 | X-Camera *Script ID* |
@@ -100,6 +103,7 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 ## Changes
 
+- **2.2:** new automatic source: the actual turn rate of the aircraft, so the view also follows differential braking, tugs and taxi plugins (`use_turn`, `turn_full_dps`). VR is now off by default (`use_vr`).
 - **2.1:** SkunkCrafts Updater support; the script moved to `TarmacView/modules/`, `Scripts/TarmacView.lua` is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
 - **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - **1.0:** X-Camera with Script ID 77 only, yaw axis only.
