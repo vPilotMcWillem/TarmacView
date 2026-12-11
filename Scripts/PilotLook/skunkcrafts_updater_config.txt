@@ -1,5 +1,0 @@
-name|PilotLook
-module|https://vpilotmcwillem.github.io/PilotLook/depot/release/PilotLook
-version|2.1.1
-zone|custom
-locked|false
