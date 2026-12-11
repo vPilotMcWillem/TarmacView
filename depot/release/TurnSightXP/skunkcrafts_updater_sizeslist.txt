@@ -1,0 +1,6 @@
+README.md|6622
+TurnSightXP.ini|369
+TurnSightXP_debug.log|82
+changelog.txt|1039
+readme.txt|6439
+modules/turnsightxp_core.lua|17506

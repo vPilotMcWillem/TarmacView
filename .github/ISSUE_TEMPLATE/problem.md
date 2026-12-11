@@ -13,4 +13,4 @@ labels: ""
 
 **What did you expect, and what happened?**
 
-**Debug log:** please attach `Scripts/PilotLook/PilotLook_debug.log` (on by default).
+**Debug log:** please attach `Scripts/TurnSightXP/TurnSightXP_debug.log` (on by default).

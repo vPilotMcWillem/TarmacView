@@ -1,4 +1,4 @@
-PILOTLOOK 2.1.1
+TURNSIGHT XP 2.1.1
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
@@ -6,22 +6,22 @@ INSTALLATION
 
 
 X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
-├── PilotLook.lua                 <- small loader (in the main Scripts folder)
-└── PilotLook/
-    ├── modules/pilotlook_core.lua <- the script
-    ├── PilotLook.ini             <- settings
-    ├── PilotLook_debug.log       <- debug log
-    ├── skunkcrafts_updater.cfg   <- SkunkCrafts Updater
+├── TurnSightXP.lua                  <- small loader (in the main Scripts folder)
+└── TurnSightXP/
+    ├── modules/turnsightxp_core.lua <- the script
+    ├── TurnSightXP.ini              <- settings
+    ├── TurnSightXP_debug.log        <- debug log
+    ├── skunkcrafts_updater.cfg      <- SkunkCrafts Updater
     └── README.md
 
 
 - Requires FlyWithLua NG (X-Plane 12).
 - The script sits in the main Scripts folder, so it also loads when FlyWithLua loads the root folder only (EnableScriptSubfolders = 0).
-- Keep the PilotLook folder: it holds the script, the settings and the log.
+- Keep the TurnSightXP folder: it holds the script, the settings and the log.
 
 UPDATES (SKUNKCRAFTS UPDATER)
 
-PilotLook is kept up to date by SkunkCrafts Updater (https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as PilotLook and updates the PilotLook folder. Your PilotLook.ini and PilotLook_debug.log are delivered only once, so updates never overwrite your settings. The loader Scripts/PilotLook.lua does not change between versions.
+TurnSight XP is kept up to date by SkunkCrafts Updater (https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as TurnSightXP and updates the TurnSightXP folder. Your TurnSightXP.ini and TurnSightXP_debug.log are delivered only once, so updates never overwrite your settings. The loader Scripts/TurnSightXP.lua does not change between versions.
 
 WHAT IT DOES
 
@@ -31,17 +31,17 @@ WHAT IT DOES
   3. Nosewheel angle: the actual steering angle of the wheel, divided by the aircraft's maximum steering angle. This also covers aircraft-specific tillers, the keyboard and taxi plugins.
 - Camera:
   - Standard X-Plane 3D cockpit view: works without any setup. The script only adds its own small turn to the view heading (pilots_head_psi) and takes it away again.
-  - X-Camera (option, on by default): switch it on or off with the X-Camera checkbox in the settings window, or use_xcamera in PilotLook.ini. On: PilotLook turns the view on an X-Camera camera with the configured Script ID (default 77), via the X-Camera offset. Off: PilotLook does not use the X-Camera offset.
+  - X-Camera (option, on by default): switch it on or off with the X-Camera checkbox in the settings window, or use_xcamera in TurnSightXP.ini. On: TurnSight XP turns the view on an X-Camera camera with the configured Script ID (default 77), via the X-Camera offset. Off: TurnSight XP does not use the X-Camera offset.
   - VR: on by default (use_vr). The turn is applied to the base view and your headset look is added on top. Some people get motion sick from an artificial view turn in VR; switch Also in VR off, or use a smaller max angle and a higher follow speed value.
-    VR has not been tested yet. Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from PilotLook_debug.log.
-  - Mouse look, TrackIR, OpenTrack, Tobii or switching views: as soon as something else moves the head, PilotLook backs off briefly. It then turns again from that new position.
+    VR has not been tested yet. Feedback from VR users is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from TurnSightXP_debug.log.
+  - Mouse look, TrackIR, OpenTrack, Tobii or switching views: as soon as something else moves the head, TurnSight XP backs off briefly. It then turns again from that new position.
 - Runway: above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes actaxi/on_runway, the script uses that as well.
 - Only on the ground: on by default.
 
 SETTINGS
 
-Menu Plugins → FlyWithLua → FlyWithLua Macros → "PilotLook: settings".
-You can also bind a key or button to the command FlyWithLua/PilotLook/toggle_settings.
+Menu Plugins → FlyWithLua → FlyWithLua Macros → "TurnSight XP: settings".
+You can also bind a key or button to the command FlyWithLua/TurnSightXP/toggle_settings.
 
   Setting (INI)  -  Default  -  Meaning
   enabled  -  true  -  Master switch
@@ -59,16 +59,16 @@ You can also bind a key or button to the command FlyWithLua/PilotLook/toggle_set
   use_wheel  -  true  -  Source: nosewheel angle
   use_standard  -  true  -  Turn the standard 3D cockpit view
   use_vr  -  true  -  Also turn the view in VR
-  yield_s  -  1.0  -  How long PilotLook backs off when something else moves the head
+  yield_s  -  1.0  -  How long TurnSight XP backs off when something else moves the head
   use_xcamera  -  true  -  Use the X-Camera offset (on / off)
   xcamera_id  -  77  -  X-Camera *Script ID*
-  debug  -  true  -  Write debug lines to PilotLook_debug.log
+  debug  -  true  -  Write debug lines to TurnSightXP_debug.log
 
-The window saves the settings with Save and when it closes. Defaults resets everything. You can also edit PilotLook.ini by hand; reload the FlyWithLua scripts afterwards.
+The window saves the settings with Save and when it closes. Defaults resets everything. You can also edit TurnSightXP.ini by hand; reload the FlyWithLua scripts afterwards.
 
 DEBUG LOG
 
-With Debug log on, the script writes PilotLook_debug.log:
+With Debug log on, the script writes TurnSightXP_debug.log:
 - every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
 - mode changes (standard view, VR, X-Camera, yield, other view);
 - the number of tiller axes and steering gears found;
@@ -79,13 +79,13 @@ The debug log is on by default. The log starts fresh every session. A script err
 SUPPORT
 
 Questions, problems or ideas: open an issue on GitHub:
-https://github.com/vPilotMcWillem/PilotLook/issues
+https://github.com/vPilotMcWillem/TurnSightXP/issues
 
 Please include:
 - your X-Plane version and aircraft;
 - your controls (pedals, twist stick, tiller) and camera (standard view, X-Camera, VR, head tracking);
 - what you expected and what happened;
-- the file Scripts/PilotLook/PilotLook_debug.log (the debug log is on by default).
+- the file Scripts/TurnSightXP/TurnSightXP_debug.log (the debug log is on by default).
 
 PERFORMANCE
 
@@ -93,6 +93,6 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 CHANGES
 
-- 2.1: SkunkCrafts Updater support; the script moved to PilotLook/modules/, Scripts/PilotLook.lua is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
+- 2.1: SkunkCrafts Updater support; the script moved to TurnSightXP/modules/, Scripts/TurnSightXP.lua is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
 - 2.0: works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - 1.0: X-Camera with Script ID 77 only, yaw axis only.
