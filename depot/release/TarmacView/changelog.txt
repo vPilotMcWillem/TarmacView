@@ -1,5 +1,10 @@
 TarmacView changelog
 
+2.2 (2026-12-11)
+- New automatic steering source: the actual turn rate of the aircraft. The view also follows differential braking, pushback tugs and taxi plugins, without any axis setup.
+- New settings: "Actual turn rate (automatic)" (use_turn) and "Turn rate for full angle" (turn_full_dps, default 12 deg/s).
+- VR is now off by default (use_vr): in VR you turn your own head, and an artificial view turn can cause motion sickness. Switch on "Also in VR" to use it anyway.
+
 2.1.1 (2026-12-10)
 - Max angle adjustable from 0 to 35 degrees (default 15).
 
