@@ -1,24 +1,24 @@
--- PilotLook: the cockpit view turns with your steering input while taxiing.
+-- TarmacView: the cockpit view turns with your steering input while taxiing.
 -- No configuration needed: turns the standard X-Plane 3D cockpit view (pilots_head_psi).
 -- With X-Camera: on a camera with the configured Script ID, via the X-Camera offset.
 -- Also in VR (setting "use_vr"); off while something else (mouse, head tracking) moves the head.
--- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "PilotLook: settings"
--- Loaded by Scripts/PilotLook.lua. This file: Scripts/PilotLook/modules/pilotlook_core.lua
--- (kept up to date by SkunkCrafts Updater). Files in Scripts/PilotLook/: PilotLook.ini, PilotLook_debug.log, README.md
+-- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "TarmacView: settings"
+-- Loaded by Scripts/TarmacView.lua. This file: Scripts/TarmacView/modules/tarmacview_core.lua
+-- (kept up to date by SkunkCrafts Updater). Files in Scripts/TarmacView/: TarmacView.ini, TarmacView_debug.log, README.md
 local VERSION = "2.1.1"
 
 -- ---------------------------------------------------------------------------
 -- Folder and files
 -- ---------------------------------------------------------------------------
--- the loader lives in Scripts/, the files in Scripts/PilotLook/
+-- the loader lives in Scripts/, the files in Scripts/TarmacView/
 local ROOT = ROOT_SCRIPT_DIRECTORY or CURRENT_SCRIPT_DIRECTORY or SCRIPT_DIRECTORY or ""
 if ROOT ~= "" and not ROOT:match("[/\\]$") then ROOT = ROOT .. "/" end
-local BASE = ROOT .. "PilotLook/"
-local INI_FILE = BASE .. "PilotLook.ini"
-local LOG_FILE = BASE .. "PilotLook_debug.log"
+local BASE = ROOT .. "TarmacView/"
+local INI_FILE = BASE .. "TarmacView.ini"
+local LOG_FILE = BASE .. "TarmacView_debug.log"
 
 -- ---------------------------------------------------------------------------
--- Settings (defaults; PilotLook.ini overrides them)
+-- Settings (defaults; TarmacView.ini overrides them)
 -- ---------------------------------------------------------------------------
 local DEFAULTS = {
     enabled        = true,   -- master switch
@@ -39,7 +39,7 @@ local DEFAULTS = {
     use_xcamera    = true,   -- use the X-Camera offset
     xcamera_id     = 77,     -- X-Camera Script ID
     yield_s        = 1.0,    -- back off when something else moves the head (seconds)
-    debug          = true,   -- write debug lines to PilotLook_debug.log
+    debug          = true,   -- write debug lines to TarmacView_debug.log
 }
 local KEYS = {}
 for k in pairs(DEFAULTS) do KEYS[#KEYS + 1] = k end
@@ -57,7 +57,7 @@ local function log(msg)
     if not log_fh then
         log_fh = io.open(LOG_FILE, "w")
         if not log_fh then return end
-        log_fh:write("PilotLook " .. VERSION .. " debug log " .. os.date("%Y-%m-%d %H:%M:%S") .. "\n")
+        log_fh:write("TarmacView " .. VERSION .. " debug log " .. os.date("%Y-%m-%d %H:%M:%S") .. "\n")
     end
     log_fh:write(os.date("%H:%M:%S") .. "  " .. msg .. "\n")
     log_fh:flush()
@@ -90,7 +90,7 @@ end
 local function save_ini()
     local fh = io.open(INI_FILE, "w")
     if not fh then return false end
-    fh:write("; PilotLook " .. VERSION .. " settings (can also be changed in the settings window)\n")
+    fh:write("; TarmacView " .. VERSION .. " settings (can also be changed in the settings window)\n")
     for _, k in ipairs(KEYS) do
         fh:write(k .. " = " .. tostring(cfg[k]) .. "\n")
     end
@@ -309,16 +309,16 @@ local function frame_inner()
 end
 
 local frame_error_logged = false
-function pilotlook_frame()
+function tarmacview_frame()
     local ok, err = pcall(frame_inner)
     if not ok and not frame_error_logged then
         frame_error_logged = true
-        logMsg("PilotLook error: " .. tostring(err))
+        logMsg("TarmacView error: " .. tostring(err))
         local d = cfg.debug cfg.debug = true log("ERROR: " .. tostring(err)) cfg.debug = d
     end
 end
 
-do_every_frame("pilotlook_frame()")
+do_every_frame("tarmacview_frame()")
 
 -- ---------------------------------------------------------------------------
 -- Settings window
@@ -372,7 +372,7 @@ local function build_inner()
     local changed, v = imgui.SliderInt("X-Camera Script ID", math.floor(cfg.xcamera_id), 1, 999, "%d")
     if changed then cfg.xcamera_id = v dirty = true end
     imgui.Separator()
-    check("Debug log (PilotLook_debug.log)", "debug")
+    check("Debug log (TarmacView_debug.log)", "debug")
     if imgui.Button("Save") then save_ini() dirty = false end
     imgui.SameLine()
     if imgui.Button("Defaults") then
@@ -384,33 +384,33 @@ local function build_inner()
 end
 
 local build_error = nil
-function pilotlook_build(w, x, y)
+function tarmacview_build(w, x, y)
     if build_error then
-        imgui.TextUnformatted("PilotLook window error:")
+        imgui.TextUnformatted("TarmacView window error:")
         imgui.TextUnformatted(build_error)
         return
     end
     local ok, err = pcall(build_inner)
     if not ok then
         build_error = tostring(err)
-        logMsg("PilotLook window error: " .. build_error)
+        logMsg("TarmacView window error: " .. build_error)
     end
 end
 
-function pilotlook_onclose(w)
+function tarmacview_onclose(w)
     if dirty then save_ini() dirty = false end
     wnd = nil
 end
 
-function pilotlook_show()
+function tarmacview_show()
     if wnd then return end
     wnd = float_wnd_create(430, 640, 1, true)
-    float_wnd_set_title(wnd, "PilotLook " .. VERSION)
-    float_wnd_set_imgui_builder(wnd, "pilotlook_build")
-    float_wnd_set_onclose(wnd, "pilotlook_onclose")
+    float_wnd_set_title(wnd, "TarmacView " .. VERSION)
+    float_wnd_set_imgui_builder(wnd, "tarmacview_build")
+    float_wnd_set_onclose(wnd, "tarmacview_onclose")
 end
 
-function pilotlook_hide()
+function tarmacview_hide()
     if wnd then
         float_wnd_destroy(wnd)
         wnd = nil
@@ -418,16 +418,16 @@ function pilotlook_hide()
     end
 end
 
-function pilotlook_toggle()
-    if wnd then pilotlook_hide() else pilotlook_show() end
+function tarmacview_toggle()
+    if wnd then tarmacview_hide() else tarmacview_show() end
 end
 
-add_macro("PilotLook: settings", "pilotlook_show()", "pilotlook_hide()", "deactivate")
-create_command("FlyWithLua/PilotLook/toggle_settings", "PilotLook: toggle settings window",
-    "pilotlook_toggle()", "", "")
+add_macro("TarmacView: settings", "tarmacview_show()", "tarmacview_hide()", "deactivate")
+create_command("FlyWithLua/TarmacView/toggle_settings", "TarmacView: toggle settings window",
+    "tarmacview_toggle()", "", "")
 
-do_on_exit("if pilotlook_save_on_exit then pilotlook_save_on_exit() end")
-function pilotlook_save_on_exit()
+do_on_exit("if tarmacview_save_on_exit then tarmacview_save_on_exit() end")
+function tarmacview_save_on_exit()
     if dirty then save_ini() end
     log_close()
 end

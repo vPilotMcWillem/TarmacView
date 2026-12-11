@@ -1,0 +1,6 @@
+README.md|6590
+TarmacView.ini|367
+TarmacView_debug.log|79
+changelog.txt|1030
+readme.txt|6407
+modules/tarmacview_core.lua|17455

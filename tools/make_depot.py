@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build a SkunkCrafts Updater depot for PilotLook (static HTTPS hosting).
+"""Build a SkunkCrafts Updater depot for TarmacView (static HTTPS hosting).
 
-Usage:  python3 make_depot.py <product folder Scripts/PilotLook> <output depot folder>
+Usage:  python3 make_depot.py <product folder Scripts/TarmacView> <output depot folder>
 
 Writes into the depot: all product files (minus ignorelist), the CRC32
 whitelist (path|crc32, oncelist -> -1), the sizes list, the blacklist,

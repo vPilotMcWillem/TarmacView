@@ -1,13 +1,13 @@
-PilotLook changelog
+TarmacView changelog
 
 2.1.1 (2026-12-10)
 - Max angle adjustable from 0 to 35 degrees (default 15).
 
 2.1 (2026-12-10)
 - SkunkCrafts Updater support (readme and changelog shown in the updater).
-- The script moved to PilotLook/modules/pilotlook_core.lua; Scripts/PilotLook.lua is now a small loader.
+- The script moved to TarmacView/modules/tarmacview_core.lua; Scripts/TarmacView.lua is now a small loader.
 - Standard view: the view heading is only written while turning, so normal camera movement (mouse, keys, head tracking) stays untouched.
-- Your PilotLook.ini and PilotLook_debug.log are never overwritten by updates.
+- Your TarmacView.ini and TarmacView_debug.log are never overwritten by updates.
 
 2.0 (2026-12-10)
 - Works without X-Camera through the standard X-Plane 3D cockpit view.
@@ -15,7 +15,7 @@ PilotLook changelog
 - Runway detection by ground speed (view straight on takeoff and landing roll).
 - VR support (not tested yet, feedback welcome).
 - Backs off for mouse look and head tracking.
-- Settings window (FlyWithLua Macros > "PilotLook: settings"), INI file, debug log (on by default), cached datarefs.
+- Settings window (FlyWithLua Macros > "TarmacView: settings"), INI file, debug log (on by default), cached datarefs.
 
 1.0
 - X-Camera with Script ID 77 only, yaw axis only.
