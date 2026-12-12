@@ -1,3 +1,5 @@
+![TarmacView](docs/TarmacView_banner.png)
+
 # TarmacView 2.1.1
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
