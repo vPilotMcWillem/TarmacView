@@ -40,6 +40,7 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── icons/                       <- the pictures in the settings window
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
+    ├── LICENSE                      <- the license (MPL 2.0)
     └── README.md
 ```
 
@@ -162,4 +163,4 @@ Close X-Plane and delete `TarmacView.lua` and the `TarmacView` folder in `Resour
 
 ## 11. License
 
-TarmacView is licensed under the [Mozilla Public License, version 2.0](https://www.mozilla.org/MPL/2.0/). The license text is in the file `LICENSE` of the project.
+TarmacView is licensed under the [Mozilla Public License, version 2.0](https://www.mozilla.org/MPL/2.0/). The license text is in the file `LICENSE`: in the `TarmacView` folder next to the script (`Resources/plugins/FlyWithLua/Scripts/TarmacView/LICENSE`, installed with TarmacView and kept up to date by the updater), and in the root of the project.

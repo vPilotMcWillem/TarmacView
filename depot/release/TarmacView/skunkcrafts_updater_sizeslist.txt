@@ -1,8 +1,9 @@
-README.md|9093
+LICENSE|16726
+README.md|9217
 TarmacView.ini|368
 TarmacView_debug.log|79
-changelog.txt|2060
-readme.txt|8844
+changelog.txt|2133
+readme.txt|8968
 icons/TarmacView_icon_64.png|5474
 icons/view_any_aircraft_64.png|3645
 icons/view_any_controls_64.png|2495
