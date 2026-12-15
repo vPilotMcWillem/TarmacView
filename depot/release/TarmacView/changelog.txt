@@ -1,5 +1,12 @@
 TarmacView changelog
 
+2.3 (2026-12-15)
+- The settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons next to every group (only when your FlyWithLua can show pictures; otherwise the window is the same without them).
+- New install page (choose your X-Plane 12 folder, or a zip): it checks for X-Plane 12 and FlyWithLua NG and never overwrites your TarmacView.ini.
+- New infographic, user manual and PDF. Same steps everywhere.
+- License: Mozilla Public License 2.0.
+- Works the same as before: all settings and defaults are unchanged.
+
 2.2 (2026-12-11)
 - New automatic steering source: the actual turn rate of the aircraft. The view also follows differential braking, pushback tugs and taxi plugins, without any axis setup.
 - New settings: "Actual turn rate (automatic)" (use_turn) and "Turn rate for full angle" (turn_full_dps, default 12 deg/s).

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install TarmacView</title>
+<style>
+  /* Tarmac house style: colours from TarmacXP/brand/brand.json */
+  :root { color-scheme:dark; --bg:#0A0F1C; --bg2:#16243F; --card:#16243F; --text:#EDFAFF; --muted:#B3BCBD; --accent:#1E8CFF;
+          --accent-dark:#0F5FD6; --link:#5FD3FF; --line:#2C4170; --yellow:#FFB323; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px 16px; min-height:100vh; background:linear-gradient(var(--bg2),var(--bg)) fixed var(--bg); color:var(--text);
+         font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width:620px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:16px; margin:0 0 24px; padding-bottom:20px; border-bottom:2px dashed var(--yellow); }
+  header svg { width:72px; height:72px; flex:none; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .step h2 { display:flex; align-items:center; gap:12px; font-size:1.05rem; margin:0 0 10px; }
+  .step h2 svg { width:40px; height:40px; flex:none; }
+  .step.done { background:transparent; border-style:dashed; }
+  .step p { margin:0 0 12px; color:var(--muted); }
+  .btn { display:inline-block; padding:12px 20px; background:linear-gradient(var(--accent),var(--accent-dark)); color:var(--text); text-decoration:none;
+         border:0; border-radius:8px; font-family:inherit; font-size:1rem; line-height:1.5; font-weight:600; cursor:pointer; }
+  .btn.secondary { background:transparent; color:var(--link); border:1px solid var(--line); }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .btn:hover { filter:brightness(1.15); }
+  .btn:focus-visible, summary:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; }
+  code { background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:2px 6px; word-break:break-all; font-size:.85rem; }
+  details { margin-top:12px; color:var(--muted); }
+  summary { cursor:pointer; color:var(--text); }
+  .note { border-left:4px solid var(--yellow); padding:8px 12px; background:var(--bg); margin-top:12px; border-radius:0 8px 8px 0; }
+  #detected { font-weight:600; color:var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+<!-- icon:view --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i1-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i1-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i1-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/><feComponentTransfer result="b"><feFuncA type="linear" slope="1.7" intercept="-.5"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i1-c"><rect width="512" height="512" rx="112"/></clipPath><radialGradient id="i1-fd" cx="256" cy="256" r="256" gradientUnits="userSpaceOnUse"><stop offset=".75" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></radialGradient><filter id="i1-ko" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="8"/></filter><filter id="i1-sf"><feGaussianBlur stdDeviation=".6"/></filter><mask id="i1-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#i1-fd)"/><g filter="url(#i1-ko)"><g filter="url(#i1-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i1-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></mask></defs><g clip-path="url(#i1-c)"><rect width="512" height="512" fill="url(#i1-bg)"/><g mask="url(#i1-m)" opacity=".9"><g filter="url(#i1-sf)"><path d="M0 560 C 140 288, 265 145, 560 110" fill="none" stroke="#FFB323" stroke-width="12"/><path d="M140 560 C 140 372, 335 285, 560 250" fill="none" stroke="#FFB323" stroke-width="12"/></g></g><g filter="url(#i1-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i1-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></svg><!-- /icon -->
+  <div>
+  <h1>TarmacView for X-Plane 12</h1>
+  <p class="sub">Your cockpit view turns into the turn while you taxi. Four steps, one time, about two minutes.</p>
+  </div>
+  </header>
+
+  <section class="step">
+    <h2><!-- icon:flywithlua --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i2-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i2-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i2-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i2-c"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#i2-c)"><rect width="512" height="512" fill="url(#i2-bg)"/><path d="M104 190 L190 190 A46 46 0 1 1 270 190 L356 190 L356 270 A46 46 0 1 1 356 350 L356 430 L104 430 Z" fill="none" stroke="#EDFAFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i2-gl)"/><path d="M172 318 L214 360 L292 272" fill="none" stroke="url(#i2-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i2-gl)"/></g><rect x="1.5" y="1.5" width="509" height="509" rx="110" fill="none" stroke="#2C4170" stroke-width="3"/></svg><!-- /icon -->Step 1 · Get FlyWithLua NG</h2>
+    <p>The free X-Plane 12 plugin that runs TarmacView. Already installed? Go to step 2.</p>
+    <div class="row">
+      <a class="btn" href="https://forums.x-plane.org/index.php?/files/file/82888-flywithlua-ng-next-generation-plus-edition-for-x-plane-12-win-lin-mac/" target="_blank" rel="noopener">Get FlyWithLua NG</a>
+    </div>
+    <div class="note">
+      Install it as its download page says (it goes into the <strong>Resources → plugins</strong> folder of X-Plane 12), then start X-Plane 12 once, so that it can set itself up.
+      TarmacView needs <strong>X-Plane 12</strong> and <strong>FlyWithLua NG</strong>; it does not work with X-Plane 11.
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><!-- icon:view --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i3-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i3-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/><feComponentTransfer result="b"><feFuncA type="linear" slope="1.7" intercept="-.5"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i3-c"><rect width="512" height="512" rx="112"/></clipPath><radialGradient id="i3-fd" cx="256" cy="256" r="256" gradientUnits="userSpaceOnUse"><stop offset=".75" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></radialGradient><filter id="i3-ko" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="8"/></filter><filter id="i3-sf"><feGaussianBlur stdDeviation=".6"/></filter><mask id="i3-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#i3-fd)"/><g filter="url(#i3-ko)"><g filter="url(#i3-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i3-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></mask></defs><g clip-path="url(#i3-c)"><rect width="512" height="512" fill="url(#i3-bg)"/><g mask="url(#i3-m)" opacity=".9"><g filter="url(#i3-sf)"><path d="M0 560 C 140 288, 265 145, 560 110" fill="none" stroke="#FFB323" stroke-width="12"/><path d="M140 560 C 140 372, 335 285, 560 250" fill="none" stroke="#FFB323" stroke-width="12"/></g></g><g filter="url(#i3-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i3-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></svg><!-- /icon -->Step 2 · Install TarmacView</h2>
+    <div id="xp-pick" hidden>
+      <p>Close X-Plane, click the button and choose your <strong>X-Plane 12</strong> folder, the one with the X-Plane app in it.
+         Your browser asks for permission. The page checks that it is X-Plane 12 with FlyWithLua NG, and only then
+         writes TarmacView's own files into <code>Resources/plugins/FlyWithLua/Scripts</code>.
+         An existing <code>TarmacView.ini</code> (your settings) is never overwritten.</p>
+      <div class="row"><button class="btn" id="xp-choose" type="button">Choose X-Plane folder</button></div>
+      <div class="note" id="xp-status" role="status" hidden></div>
+    </div>
+    <details id="xp-manual">
+      <summary>Install with a zip file</summary>
+      <p style="margin-top:8px">Works in every browser. Unpack the zip in your X-Plane 12 folder, the one with the X-Plane app in it, and let it merge with the folders there.
+         Every file lands in <code>Resources/plugins/FlyWithLua/Scripts</code>. When you update by hand, keep your own <code>TarmacView.ini</code>.</p>
+      <div class="row"><a class="btn secondary" href="TarmacView_XPlane.zip" download>Download the zip</a></div>
+    </details>
+  </section>
+
+  <section class="step">
+    <h2><!-- icon:aircraft --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i4-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i4-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i4-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i4-c"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#i4-c)"><rect width="512" height="512" fill="url(#i4-bg)"/><g transform="translate(230 260) rotate(0) scale(2.1)" fill="#EDFAFF" filter="url(#i4-gl)"><path d="M0 -62 C 7 -62 9 -52 9 -42 L 9 -14 L 62 14 L 62 26 L 9 12 L 8 40 L 24 52 L 24 61 L 0 55 L -24 61 L -24 52 L -8 40 L -9 12 L -62 26 L -62 14 L -9 -14 L -9 -42 C -9 -52 -7 -62 0 -62 Z"/></g><path d="M318 382 L356 420 L436 330" fill="none" stroke="url(#i4-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i4-gl)"/></g><rect x="1.5" y="1.5" width="509" height="509" rx="110" fill="none" stroke="#2C4170" stroke-width="3"/></svg><!-- /icon -->Step 3 · Start X-Plane</h2>
+    <p>Start X-Plane 12. Is it running already? Choose <strong>Plugins → FlyWithLua → Reload all Lua script files</strong>.
+       TarmacView works at once: no setup, any aircraft, any controls.</p>
+  </section>
+
+  <section class="step">
+    <h2><!-- icon:controls --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i5-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i5-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i5-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i5-c"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#i5-c)"><rect width="512" height="512" fill="url(#i5-bg)"/><rect x="110" y="180" width="100" height="190" rx="26" fill="none" stroke="#EDFAFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i5-gl)"/><rect x="302" y="180" width="100" height="190" rx="26" fill="none" stroke="#EDFAFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i5-gl)"/><path d="M150 120 C 210 80, 300 80, 362 120" fill="none" stroke="url(#i5-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i5-gl)"/><path d="M330 92 L364 122 L322 140" fill="none" stroke="url(#i5-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i5-gl)"/><path d="M182 92 L148 122 L190 140" fill="none" stroke="url(#i5-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i5-gl)"/></g><rect x="1.5" y="1.5" width="509" height="509" rx="110" fill="none" stroke="#2C4170" stroke-width="3"/></svg><!-- /icon -->Step 4 · Open the settings (optional)</h2>
+    <p>Choose <strong>Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"</strong>.
+       The defaults suit most people. You can also bind a key or button to the command
+       <code>FlyWithLua/TarmacView/toggle_settings</code>.</p>
+  </section>
+
+  <section class="step done">
+    <h2><!-- icon:turn --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i6-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i6-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i6-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i6-c"><rect width="512" height="512" rx="112"/></clipPath></defs><g clip-path="url(#i6-c)"><rect width="512" height="512" fill="url(#i6-bg)"/><path d="M96 150 L416 150 L380 380 L132 380 Z" fill="none" stroke="#EDFAFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i6-gl)"/><path d="M200 380 C 220 300, 270 250, 360 230" fill="none" stroke="#FFB323" stroke-width="14" stroke-linecap="round" stroke-dasharray="30 22"/><path d="M190 108 C 260 80, 330 88, 380 118" fill="none" stroke="url(#i6-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i6-gl)"/><path d="M352 86 L384 120 L340 132" fill="none" stroke="url(#i6-rt)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" filter="url(#i6-gl)"/></g><rect x="1.5" y="1.5" width="509" height="509" rx="110" fill="none" stroke="#2C4170" stroke-width="3"/></svg><!-- /icon -->Ready</h2>
+    <p>Taxi, and look into the turn.</p>
+  </section>
+  <p class="sub" style="text-align:center">TarmacView is open source under the <a href="https://www.mozilla.org/MPL/2.0/" target="_blank" rel="noopener" style="color:var(--link)">Mozilla Public License 2.0</a>.</p>
+</main>
+
+<script>
+// Step 2: put TarmacView in the X-Plane folder the user picks (File System Access API: Chrome, Edge, Opera).
+// Firefox and Safari have no folder picker: they get the zip, which holds the same files.
+(function () {
+  var ZIP = "TarmacView_XPlane.zip", PREFIX = "Resources/plugins/FlyWithLua/Scripts/";
+  var KEEP = ["Resources/plugins/FlyWithLua/Scripts/TarmacView/TarmacView.ini",          // the user's settings
+              "Resources/plugins/FlyWithLua/Scripts/TarmacView/TarmacView_debug.log"];   // and their log: never overwritten
+  var status = document.getElementById("xp-status"), button = document.getElementById("xp-choose");
+  if (!window.showDirectoryPicker) { document.getElementById("xp-manual").open = true; return; }
+  document.getElementById("xp-pick").hidden = false;
+
+  function say(text) { status.hidden = false; status.textContent = text; }
+  function fail(text) { var e = new Error(text); e.forUser = true; return e; }
+
+  async function has(dir, name, kind) {
+    try { await (kind === "file" ? dir.getFileHandle(name) : dir.getDirectoryHandle(name)); return true; }
+    catch (e) { if (e.name === "NotFoundError" || e.name === "TypeMismatchError") return false; throw e; }
+  }
+
+  // Looks only. Throws a message for the user when this is not X-Plane 12 with FlyWithLua NG. Nothing is written.
+  async function check(root) {
+    var app = await has(root, "X-Plane.exe", "file") || await has(root, "X-Plane.app", "dir") || await has(root, "X-Plane-x86_64", "file");
+    if (!app || !await has(root, "Resources", "dir")) throw fail("“" + root.name + "” is not the X-Plane folder. Choose the folder with the X-Plane app in it. Nothing has been changed.");
+    if (!await has(root, "Log.txt", "file")) throw fail("X-Plane has not been started in this folder yet, so its version cannot be checked. Start X-Plane 12 once, close it, and choose the folder again. Nothing has been changed.");
+    var log = await (await root.getFileHandle("Log.txt")).getFile(), text = await log.slice(0, 400000).text();
+    var m = /X-Plane\s+(?:Version\s+)?(\d+)\.\d+/.exec(text.slice(0, 2000));
+    if (!m) throw fail("The X-Plane version could not be read from Log.txt. Start X-Plane 12 once, close it, and choose the folder again. Nothing has been changed.");
+    if (Number(m[1]) !== 12) throw fail("This is X-Plane " + m[1] + ". TarmacView needs X-Plane 12. Nothing has been changed.");
+    var resources = await root.getDirectoryHandle("Resources");
+    if (!await has(resources, "plugins", "dir")) throw fail("The folder Resources/plugins is missing in “" + root.name + "”. Nothing has been changed.");
+    var plugins = await resources.getDirectoryHandle("plugins");
+    if (!await has(plugins, "FlyWithLua", "dir") || !await has(await plugins.getDirectoryHandle("FlyWithLua"), "Scripts", "dir"))
+      throw fail("FlyWithLua NG is not installed yet. Install it first (step 1), start X-Plane 12 once, then choose the folder again. Nothing has been changed.");
+    if (!/FlyWithLua[ .]NG/i.test(text))
+      throw fail("FlyWithLua NG was not found in the X-Plane log. Install FlyWithLua NG (step 1), start X-Plane 12 once, close it, then choose the folder again. Nothing has been changed.");
+  }
+
+  // Reads the zip with the browser's own inflate; every path must stay inside FlyWithLua/Scripts.
+  async function unzip(buffer) {
+    var v = new DataView(buffer), end = buffer.byteLength - 22, files = [];
+    while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+    if (end < 0) throw new Error("bad zip");
+    for (var i = 0, p = v.getUint32(end + 16, true), n = v.getUint16(end + 10, true); i < n; i++) {
+      var method = v.getUint16(p + 10, true), packed = v.getUint32(p + 20, true), size = v.getUint32(p + 24, true);
+      var nameLen = v.getUint16(p + 28, true), at = v.getUint32(p + 42, true);
+      var name = new TextDecoder().decode(new Uint8Array(buffer, p + 46, nameLen));
+      p += 46 + nameLen + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+      if (name.endsWith("/")) continue;
+      if (name.indexOf(PREFIX) !== 0 || name.split("/").indexOf("..") >= 0) throw new Error("unexpected path " + name);
+      var start = at + 30 + v.getUint16(at + 26, true) + v.getUint16(at + 28, true);
+      var data = new Blob([new Uint8Array(buffer, start, packed)]);
+      if (method === 8) data = await new Response(data.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+      if (data.size !== size) throw new Error("damaged file " + name);
+      files.push({ path: name, data: data });
+    }
+    return files;
+  }
+
+  // Writes one file. A file in KEEP that already exists is left alone; returns false then.
+  async function write(root, file) {
+    var parts = file.path.split("/"), name = parts.pop(), dir = root;
+    for (var part of parts) dir = await dir.getDirectoryHandle(part, { create: true });
+    if (KEEP.indexOf(file.path) >= 0 && await has(dir, name, "file")) return false;
+    var out = await (await dir.getFileHandle(name, { create: true })).createWritable();
+    await out.write(file.data);
+    await out.close();
+    return true;
+  }
+
+  button.addEventListener("click", async function () {
+    var root;
+    try { root = await window.showDirectoryPicker({ id: "xplane", mode: "readwrite" }); }
+    catch (e) { if (e.name !== "AbortError") say("The browser could not open that folder. Use the zip file below."); return; }
+    button.disabled = true;
+    try {
+      say("Checking the folder…");
+      await check(root);
+      say("Downloading TarmacView…");
+      var r = await fetch(ZIP, { cache: "no-cache" });
+      if (!r.ok) throw fail("TarmacView could not be downloaded. Try again later. Nothing has been changed.");
+      var files = await unzip(await r.arrayBuffer()), kept = 0;
+      for (var i = 0; i < files.length; i++) { say("Installing " + (i + 1) + " of " + files.length + "…"); if (!await write(root, files[i])) kept++; }
+      say("Done ✓ TarmacView is installed." + (kept ? " Your own settings and log were kept." : "") +
+          " Start X-Plane 12, or choose Plugins → FlyWithLua → Reload all Lua script files.");
+    } catch (e) {
+      console.error(e);
+      say(e.forUser ? e.message : "Installing did not finish (" + e.message + "). Close X-Plane and try again, or use the zip file below.");
+    } finally { button.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
