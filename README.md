@@ -133,4 +133,4 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
 
-<a href="https://paypal.me/WillemvandenBerg"><img src="docs/TarmacView_donate.png" alt="Support TarmacView" width="220"></a>
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=8DN9LYD5VP4NY"><img src="docs/TarmacView_donate.png" alt="Support TarmacView" width="220"></a>
