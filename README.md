@@ -38,10 +38,6 @@ Ready: taxi, and look into the turn.
 - The script sits in the main `Scripts` folder, so it also loads when FlyWithLua loads the root folder only (`EnableScriptSubfolders = 0`).
 - Keep the `TarmacView` folder: it holds the script, the settings and the log.
 
-## Updates (SkunkCrafts Updater)
-
-TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first install, it appears in the updater as **TarmacView** and updates the `TarmacView` folder. Your `TarmacView.ini` and `TarmacView_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/TarmacView.lua` does not change between versions.
-
 ## What it does
 
 The screenshots show the default maximum view angle of 15°. It is adjustable up to 35° in the settings window.
@@ -63,6 +59,10 @@ The screenshots show the default maximum view angle of 15°. It is adjustable up
   - **Mouse look, TrackIR, OpenTrack, Tobii or switching views:** as soon as something else moves the head, TarmacView backs off briefly. It then turns again from that new position.
 - **Runway:** above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes `actaxi/on_runway`, the script uses that as well.
 - **Only on the ground:** on by default.
+
+### Performance
+
+All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
 
 ## Settings
 
@@ -95,7 +95,13 @@ You can also bind a key or button to the command `FlyWithLua/TarmacView/toggle_s
 
 The window saves the settings with **Save** and when it closes. **Defaults** resets everything. You can also edit `TarmacView.ini` by hand; reload the FlyWithLua scripts afterwards.
 
-## Debug log
+## Updates
+
+TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first install, it appears in the updater as **TarmacView** and updates the `TarmacView` folder. Your `TarmacView.ini` and `TarmacView_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/TarmacView.lua` does not change between versions.
+
+## Troubleshooting and debug log
+
+The view does not turn, or something else is wrong? See chapter 7 of the user manual.
 
 With **Debug log** on, the script writes `TarmacView_debug.log`:
 - every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
@@ -116,11 +122,7 @@ Please include:
 - what you expected and what happened;
 - the file `Scripts/TarmacView/TarmacView_debug.log` (the debug log is on by default).
 
-## Performance
-
-All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
-
-## Changes
+## What changed
 
 - **2.3:** the settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons (when your FlyWithLua can show pictures). New install page, infographic and manual. The way TarmacView works and all defaults are unchanged.
 - **2.2:** new automatic source: the actual turn rate of the aircraft, so the view also follows differential braking, tugs and taxi plugins (`use_turn`, `turn_full_dps`). VR is now off by default (`use_vr`).
@@ -136,5 +138,13 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 ## License
 
 TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE). The license text is also installed with TarmacView, in `Scripts/TarmacView/LICENSE`.
+
+## Streaming with OBS
+
+The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`obs/startscreens/TarmacView_beginscherm_2560x1440.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 13 of the manual.
+
+## Support the project
+
+TarmacView is free. If you like it, you can support its development:
 
 <a href="https://paypal.me/WillemvandenBerg"><img src="docs/TarmacView_donate.png" alt="Donate with PayPal" width="220"></a>

@@ -8,9 +8,9 @@ TarmacView is a FlyWithLua script for X-Plane 12. While you taxi, the cockpit vi
 - **FlyWithLua NG**, the free plugin that runs the script (step 1 below).
 - A browser with a folder picker (Chrome, Edge, Opera) for the install page, or any browser for the zip file.
 
-## 2. Install, in four steps
+## 2. Install
 
-All four steps are on the **install page** (`install.html`). You do this once; it takes about two minutes.
+Steps 1 and 2 are on the **install page** ([install.html](https://vpilotmcwillem.github.io/TarmacView/install.html)). You do this once; it takes about two minutes.
 
 ### Step 1 · Get FlyWithLua NG
 
@@ -61,11 +61,15 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
 
 All messages except the last one end with “Nothing has been changed”. In every case nothing is written.
 
-### Step 3 · Start X-Plane
+## 3. Quick start
+
+Steps 3 and 4 of the install page.
+
+### Start X-Plane
 
 Start X-Plane 12. Is it running already? Choose **Plugins → FlyWithLua → Reload all Lua script files**. TarmacView works at once: no setup, any aircraft, any controls.
 
-### Step 4 · Open the settings (optional)
+### Open the settings (optional)
 
 Choose **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**. The defaults suit most people. You can also bind a key or button to the command `FlyWithLua/TarmacView/toggle_settings`.
 
@@ -73,7 +77,7 @@ Choose **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"
 
 Taxi, and look into the turn.
 
-## 3. How TarmacView works
+## 4. How TarmacView works
 
 The default maximum view angle is 15°. It is adjustable up to 35° in the settings window.
 
@@ -91,9 +95,13 @@ The default maximum view angle is 15°. It is adjustable up to 35° in the setti
 - **Runway:** above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes `actaxi/on_runway`, the script uses that as well.
 - **Only on the ground:** on by default.
 
-## 4. The settings window
+### Performance
 
-Open it with **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**. It shows the current mode and angle at the top, then the groups **Turning**, **Runway**, **Sources** and **Camera**, each with its TarmacView icon, and **Debug log**. **Save** keeps your settings; they are also saved when the window closes. **Defaults** resets everything.
+All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
+
+## 5. Settings
+
+TarmacView has a settings window. Open it with **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**. It shows the current mode and angle at the top, then the groups **Turning**, **Runway**, **Sources** and **Camera**, each with its TarmacView icon, and **Debug log**. **Save** keeps your settings; they are also saved when the window closes. **Defaults** resets everything.
 
 The pictures need a FlyWithLua that can show images. Without them, the window looks the same, just without the pictures.
 
@@ -123,11 +131,21 @@ The pictures need a FlyWithLua that can show images. Without them, the window lo
 
 You can also edit `TarmacView.ini` by hand; reload the FlyWithLua scripts afterwards.
 
-## 5. Updates
+## 6. Updates
 
 TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first install, it appears in the updater as **TarmacView** and updates the `TarmacView` folder. Your `TarmacView.ini` and `TarmacView_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/TarmacView.lua` does not change between versions.
 
-## 6. Debug log
+## 7. Troubleshooting and debug log
+
+| Problem | What to check |
+|---|---|
+| The view does not turn | Is FlyWithLua NG installed and has X-Plane 12 been started once since? Is `enabled` on? Are you on the ground (`only_on_ground`)? Above the runway ground speed (`runway_kt`, default 35 kt) the view stays straight ahead on purpose. |
+| The view does not turn in VR | VR is off by default (`use_vr`). In VR you turn your own head. |
+| The view stops for a moment | Mouse look, TrackIR, OpenTrack, Tobii or a view switch moves the head. TarmacView backs off (`yield_s`) and then turns again from that position. |
+| The window shows no pictures | Your FlyWithLua cannot show pictures. The window works the same without them. |
+| The install page writes nothing | Read its message: see the table in chapter 2. Use the zip file if your browser has no folder picker. |
+
+### Debug log
 
 With **Debug log** on, the script writes `TarmacView_debug.log`:
 - every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
@@ -137,7 +155,7 @@ With **Debug log** on, the script writes `TarmacView_debug.log`:
 
 The debug log is on by default. The log starts fresh every session. A script error also ends up in `X-Plane 12/Log.txt`.
 
-## 7. Support
+## 8. Support
 
 Questions, problems or ideas: open an issue on GitHub:
 https://github.com/vPilotMcWillem/TarmacView/issues
@@ -148,10 +166,6 @@ Please include:
 - what you expected and what happened;
 - the file `Scripts/TarmacView/TarmacView_debug.log` (the debug log is on by default).
 
-## 8. Performance
-
-All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
-
 ## 9. What changed
 
 - **2.3:** the settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons (when your FlyWithLua can show pictures). New install page, infographic and manual. The way TarmacView works and all defaults are unchanged.
@@ -160,7 +174,6 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 - **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - **1.0:** X-Camera with Script ID 77 only, yaw axis only.
 
-
 ## 10. Remove TarmacView
 
 Close X-Plane and delete `TarmacView.lua` and the `TarmacView` folder in `Resources/plugins/FlyWithLua/Scripts`. Nothing else is changed anywhere.
@@ -168,3 +181,20 @@ Close X-Plane and delete `TarmacView.lua` and the `TarmacView` folder in `Resour
 ## 11. License
 
 TarmacView is licensed under the [Mozilla Public License, version 2.0](https://www.mozilla.org/MPL/2.0/). The license text is in the file `LICENSE`: in the `TarmacView` folder next to the script (`Resources/plugins/FlyWithLua/Scripts/TarmacView/LICENSE`, installed with TarmacView and kept up to date by the updater), and in the root of the project.
+
+## 12. Support the project
+
+TarmacView is free. If you like it and want to support its development, you can donate with PayPal: [paypal.me/WillemvandenBerg](https://paypal.me/WillemvandenBerg). Donating is voluntary and changes nothing in the software.
+
+## 13. Streaming with OBS
+
+The brand project **TarmacXP** has ready-made OBS material for TarmacView, so your stream looks like your guide. TarmacView itself shows nothing in OBS: it only turns your cockpit view.
+
+| What | Where in TarmacXP |
+|---|---|
+| Stream frame, middle transparent (1920 x 1080 and 3840 x 2160) | `obs/frames/TarmacView_stream_frame_1080p.png`, `obs/frames/TarmacView_stream_frame_4K.png` |
+| Start screen (2560 x 1440) | `obs/startscreens/TarmacView_beginscherm_2560x1440.png` |
+| Starting soon, be right back, ending, offline, lower third, logo bug, webcam frame, stinger | `TarmacView/obs/` |
+| Animated overlay for a browser source | `obs/overlay.html?p=view` |
+
+In OBS: **Sources → + → Image**, choose the file and put it above your game capture. Everything is in the [TarmacXP repository](https://github.com/vPilotMcWillem/TarmacXP), also as one download: `download/TarmacView.zip`.
