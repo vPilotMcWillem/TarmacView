@@ -1,37 +1,54 @@
-![TarmacView](docs/TarmacView_banner.png)
+![TarmacView](docs/tarmacview_banner.png)
 
-# TarmacView 2.1.1
+# TarmacView 2.3
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
-![TarmacView](docs/tarmacview_banner.png)
+![TarmacView infographic](docs/TarmacView_Infographic.png)
 
-The screenshots show the default maximum view angle of 15°. It is adjustable up to 35° in the settings window.
+## Quick install (one-time)
 
-## Installation
+Open the **[install page](https://vpilotmcwillem.github.io/TarmacView/install.html)** and follow its four steps:
 
-Copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
+1. **Get FlyWithLua NG:** the free X-Plane 12 plugin that runs TarmacView. Skip this step if you already have it. TarmacView needs **X-Plane 12** and **FlyWithLua NG**.
+2. **Install TarmacView:** choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into `Resources/plugins/FlyWithLua/Scripts`. An existing `TarmacView.ini` (your settings) is never overwritten. When you unpack the zip by hand, keep your own `TarmacView.ini` and `TarmacView_debug.log`.
+   *Manual alternative:* copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
 
 ```
 X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
 ├── TarmacView.lua                   <- small loader (in the main Scripts folder)
 └── TarmacView/
     ├── modules/tarmacview_core.lua  <- the script
+    ├── icons/                       <- the pictures in the settings window
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
-    ├── skunkcrafts_updater.cfg      <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_config.txt    <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_oncelist.txt  <- SkunkCrafts Updater
+    ├── changelog.txt                <- what changed per version
+    ├── LICENSE                      <- the license (MPL 2.0)
+    ├── readme.txt                   <- short readme
     └── README.md
 ```
 
-- Requires FlyWithLua NG (X-Plane 12).
+3. **Start X-Plane:** start X-Plane 12, or choose **Plugins → FlyWithLua → Reload all Lua script files**. TarmacView works at once: no setup, any aircraft, any controls.
+4. **Open the settings (optional):** **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**. The defaults suit most people.
+
+Ready: taxi, and look into the turn.
+
 - The script sits in the main `Scripts` folder, so it also loads when FlyWithLua loads the root folder only (`EnableScriptSubfolders = 0`).
 - Keep the `TarmacView` folder: it holds the script, the settings and the log.
 
 ## Updates (SkunkCrafts Updater)
 
-TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as **TarmacView** and updates the `TarmacView` folder. Your `TarmacView.ini` and `TarmacView_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/TarmacView.lua` does not change between versions.
+TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcrafts.com). After the first install, it appears in the updater as **TarmacView** and updates the `TarmacView` folder. Your `TarmacView.ini` and `TarmacView_debug.log` are delivered only once, so updates never overwrite your settings. The loader `Scripts/TarmacView.lua` does not change between versions.
 
 ## What it does
+
+The screenshots show the default maximum view angle of 15°. It is adjustable up to 35° in the settings window.
+
+| Turning left | Straight ahead | Turning right |
+|---|---|---|
+| ![Turning left](docs/view_turned_left.jpg) | ![Straight ahead](docs/view_straight_ahead.jpg) | ![Turning right](docs/view_turned_right.jpg) |
 
 - **Steering input:** the largest deflection of four sources:
   1. **Yaw axis:** pedals, twist stick, or any other device set up as yaw in X-Plane.
@@ -105,16 +122,19 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 ## Changes
 
+- **2.3:** the settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons (when your FlyWithLua can show pictures). New install page, infographic and manual. The way TarmacView works and all defaults are unchanged.
 - **2.2:** new automatic source: the actual turn rate of the aircraft, so the view also follows differential braking, tugs and taxi plugins (`use_turn`, `turn_full_dps`). VR is now off by default (`use_vr`).
 - **2.1:** SkunkCrafts Updater support; the script moved to `TarmacView/modules/`, `Scripts/TarmacView.lua` is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
 - **2.0:** works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - **1.0:** X-Camera with Script ID 77 only, yaw axis only.
 
-Settings window (FlyWithLua Macros → "TarmacView: settings"):
+## Documentation
 
-![Settings window](docs/settings.png)
-
+- [User manual (Markdown)](Documentation/TarmacView_MANUAL.md) and [as a PDF](Documentation/TarmacView_Guide.pdf): the same steps as the install page and the infographic.
+- [Install page](install.html) and the [infographic](docs/TarmacView_Infographic.png).
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE). The license text is also installed with TarmacView, in `Scripts/TarmacView/LICENSE`.
+
+<a href="https://paypal.me/WillemvandenBerg"><img src="docs/TarmacView_donate.png" alt="Donate with PayPal" width="220"></a>

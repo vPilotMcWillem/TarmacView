@@ -1,38 +1,53 @@
-TARMACVIEW 2.1.1
+TARMACVIEW 2.3
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft and any joystick, yaw or tiller setup.
 
-INSTALLATION
+QUICK INSTALL (ONE-TIME)
 
+Open the install page (https://vpilotmcwillem.github.io/TarmacView/install.html) and follow its four steps:
+
+1. Get FlyWithLua NG: the free X-Plane 12 plugin that runs TarmacView. Skip this step if you already have it. TarmacView needs X-Plane 12 and FlyWithLua NG.
+2. Install TarmacView: choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into Resources/plugins/FlyWithLua/Scripts. An existing TarmacView.ini (your settings) is never overwritten. When you unpack the zip by hand, keep your own TarmacView.ini and TarmacView_debug.log.
+   *Manual alternative:* copy the contents of this repository's Scripts folder into X-Plane 12/Resources/plugins/FlyWithLua/Scripts/:
 
 X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
 ├── TarmacView.lua                   <- small loader (in the main Scripts folder)
 └── TarmacView/
     ├── modules/tarmacview_core.lua  <- the script
+    ├── icons/                       <- the pictures in the settings window
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
-    ├── skunkcrafts_updater.cfg      <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_config.txt    <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_oncelist.txt  <- SkunkCrafts Updater
+    ├── changelog.txt                <- what changed per version
+    ├── LICENSE                      <- the license (MPL 2.0)
+    ├── readme.txt                   <- short readme
     └── README.md
 
+3. Start X-Plane: start X-Plane 12, or choose Plugins → FlyWithLua → Reload all Lua script files. TarmacView works at once: no setup, any aircraft, any controls.
+4. Open the settings (optional): Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings". The defaults suit most people.
 
-- Requires FlyWithLua NG (X-Plane 12).
+Ready: taxi, and look into the turn.
+
 - The script sits in the main Scripts folder, so it also loads when FlyWithLua loads the root folder only (EnableScriptSubfolders = 0).
 - Keep the TarmacView folder: it holds the script, the settings and the log.
 
 UPDATES (SKUNKCRAFTS UPDATER)
 
-TarmacView is kept up to date by SkunkCrafts Updater (https://updater.skunkcrafts.com). After the first manual install, it appears in the updater as TarmacView and updates the TarmacView folder. Your TarmacView.ini and TarmacView_debug.log are delivered only once, so updates never overwrite your settings. The loader Scripts/TarmacView.lua does not change between versions.
+TarmacView is kept up to date by SkunkCrafts Updater (https://updater.skunkcrafts.com). After the first install, it appears in the updater as TarmacView and updates the TarmacView folder. Your TarmacView.ini and TarmacView_debug.log are delivered only once, so updates never overwrite your settings. The loader Scripts/TarmacView.lua does not change between versions.
 
 WHAT IT DOES
+
+The screenshots show the default maximum view angle of 15°. It is adjustable up to 35° in the settings window.
 
 - Steering input: the largest deflection of four sources:
   1. Yaw axis: pedals, twist stick, or any other device set up as yaw in X-Plane.
   2. Tiller axis: every axis assigned as *Nosewheel Tiller* in X-Plane. The script looks for it again every 2 s.
   3. Nosewheel angle: the actual steering angle of the wheel, divided by the aircraft's maximum steering angle. This also covers aircraft-specific tillers, the keyboard and taxi plugins.
-  4. Actual turn rate (automatic): how fast the aircraft really turns, in degrees per second. No axis or setup needed: the view also follows when you steer with differential braking, a pushback tug, a taxi plugin or anything else that turns the aircraft. At the turn rate set in "Turn rate for full angle" (default 12 deg/s) the view reaches the max angle; slower turns give a smaller angle.
+  4. Actual turn rate (automatic): how fast the aircraft really turns, in degrees per second. No axis or setup needed: the view also follows when you steer with differential braking, a pushback tug, a taxi plugin or anything else that turns the aircraft. At the turn rate set in *Turn rate for full angle* (default 12°/s) the view reaches the max angle; slower turns give a smaller angle.
 - Camera:
   - Standard X-Plane 3D cockpit view: works without any setup. The script only adds its own small turn to the view heading (pilots_head_psi) and takes it away again.
-  - X-Camera (option, on by default): switch it on or off with the X-Camera checkbox in the settings window, or use_xcamera in TarmacView.ini. On: TarmacView turns the view on an X-Camera camera with the configured Script ID (default 77), via the X-Camera offset. Off: TarmacView does not use the X-Camera offset.
+  - X-Camera (option, on by default): switch it on or off with the X-Camera checkbox in the settings window, or use_xcamera in TarmacView.ini. On: TarmacView turns the view on an X-Camera camera with the configured *Script ID* (default 77), via the X-Camera offset. Off: TarmacView does not use the X-Camera offset.
   - VR: off by default (use_vr). In VR you simply turn your own head to look into the turn, and an artificial view turn makes many people motion sick. If you still want it, switch on Also in VR: the turn is applied to the base view and your headset look is added on top. Start with a small max angle and a higher follow speed value.
     VR has not been tested yet. If you try it, feedback is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from TarmacView_debug.log.
   - Mouse look, TrackIR, OpenTrack, Tobii or switching views: as soon as something else moves the head, TarmacView backs off briefly. It then turns again from that new position.
@@ -96,7 +111,12 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 CHANGES
 
+- 2.3: the settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons (when your FlyWithLua can show pictures). New install page, infographic and manual. The way TarmacView works and all defaults are unchanged.
 - 2.2: new automatic source: the actual turn rate of the aircraft, so the view also follows differential braking, tugs and taxi plugins (use_turn, turn_full_dps). VR is now off by default (use_vr).
 - 2.1: SkunkCrafts Updater support; the script moved to TarmacView/modules/, Scripts/TarmacView.lua is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.
 - 2.0: works without X-Camera through the standard 3D cockpit view; supports any yaw and tiller axis and the nosewheel angle of every aircraft; runway detection by speed; also in VR; backs off for mouse look and head tracking; settings window, INI file, debug log and caching.
 - 1.0: X-Camera with Script ID 77 only, yaw axis only.
+
+LICENSE
+
+TarmacView is licensed under the Mozilla Public License, version 2.0 (https://www.mozilla.org/MPL/2.0/). The license text is in the file LICENSE in this folder.
