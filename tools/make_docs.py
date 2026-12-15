@@ -93,7 +93,7 @@ DONATE = ("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><link rel=\"styles
           "html,body{margin:0;background:transparent}"
           "div{box-sizing:border-box;width:220px;height:56px;border-radius:28px;border:2px solid #2C4170;background:linear-gradient(#16243F,#0A0F1C);"
           "display:flex;align-items:center;justify-content:center;gap:10px;color:#EDFAFF;font:700 17px Inter,sans-serif}"
-          "i{color:#FFB323;font-style:normal;font-size:20px}</style></head><body><div><i>&#9829;</i>Support TarmacView</div></body></html>")
+          "i{color:#FFB323;font-style:normal;font-size:20px}</style></head><body><div><i>&#9829;</i>Donate with PayPal</div></body></html>")
 
 
 def main(brand):
