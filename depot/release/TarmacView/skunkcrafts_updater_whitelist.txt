@@ -1,6 +1,13 @@
-README.md|2715885379
+LICENSE|2307409528
+README.md|3440158672
 TarmacView.ini|-1
 TarmacView_debug.log|-1
-changelog.txt|4130665392
-readme.txt|3392337342
-modules/tarmacview_core.lua|2921586500
+changelog.txt|3684158406
+readme.txt|1066268470
+icons/TarmacView_icon_64.png|3069786650
+icons/view_any_aircraft_64.png|3374443372
+icons/view_any_controls_64.png|3657647555
+icons/view_head_tracking_64.png|1462058294
+icons/view_look_into_turn_64.png|1834469754
+icons/view_straight_on_runway_64.png|3562357602
+modules/tarmacview_core.lua|1824788533

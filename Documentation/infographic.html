@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Source of docs/TarmacView_Infographic.png. Made into the picture by tools/make_docs.py.
+     {{icon:...}} = brand icon from TarmacXP, {{wordmark}} = the TarmacView logo from TarmacXP. -->
+<html lang="en"><head><meta charset="utf-8"><title>TarmacView infographic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1680px;height:1066px;padding:38px 44px 0;background:linear-gradient(#16243F,#0A0F1C);color:#EDFAFF;font:400 16px/1.35 Inter,sans-serif;overflow:hidden}
+img{display:block} .row{display:flex;gap:16px} .grey{color:#B3BCBD}
+header{display:flex;align-items:center;gap:24px;margin-bottom:24px} header .t{flex:1} header h1{font-size:25px;font-weight:700;margin-top:2px}
+.pill{border:2px solid #2C4170;border-radius:20px;padding:8px 15px;font-size:14px;font-weight:700}
+h2{color:#FFB323;font-size:15px;font-weight:700;letter-spacing:3.5px;margin:0 0 12px}
+.card{border:2px solid #2C4170;border-radius:18px;background:rgba(10,15,28,.55)}
+.step{flex:1;display:flex;gap:16px;padding:18px;min-height:142px} .step b{display:block;font-size:19px;margin-bottom:5px} .step p{font-size:15.5px;color:#B3BCBD}
+.shots{display:flex;gap:16px;padding:18px} .shot{flex:1} .shot img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid #2C4170} .shot b{display:block;font-size:17px;margin-top:10px} .shot span{font-size:14.5px;color:#B3BCBD}
+.fills{display:grid;grid-template-columns:1fr;gap:14px;font-size:19px;padding:24px 26px 12px} .fills i{color:#23C16B;font-style:normal;font-weight:800;margin-right:11px}
+.feat{flex:1;display:flex;align-items:center;gap:18px;padding:18px 20px;height:150px} .feat b{display:block;font-size:18.5px;margin-bottom:4px} .feat p{font-size:15px;color:#B3BCBD}
+.warn{border-color:#FFB323;display:flex;gap:30px;padding:18px 26px;font-size:15.5px;color:#B3BCBD} .warn p{flex:1} .warn b{color:#FFB323}
+footer{display:flex;justify-content:space-between;font-size:14.5px;color:#B3BCBD;margin-top:16px} footer b{color:#EDFAFF}
+</style></head><body>
+<header><img src="{{icon:view}}" width="112" height="112"><div class="t"><img src="{{wordmark}}" height="96" style="margin-left:-6px"><h1>Look into the turn, wherever you taxi</h1>
+<p class="grey">Your cockpit view follows every turn on the ground. Any aircraft, any controls, no setup.</p></div>
+<span class="pill">FlyWithLua NG</span><span class="pill">X-Plane 12</span><span class="pill">X-Camera</span><span class="pill">Head tracking</span></header>
+
+<h2>INITIAL SETUP · ONE TIME · ALL ON THE INSTALL PAGE</h2>
+<div class="row" style="margin-bottom:24px">
+<div class="card step"><img src="{{icon:flywithlua}}" width="58" height="58"><div><b>1. Get FlyWithLua NG</b><p>The free plugin that runs TarmacView. Skip this step if you already have it.</p></div></div>
+<div class="card step"><img src="{{icon:view}}" width="58" height="58"><div><b>2. Install TarmacView</b><p>Choose your X-Plane 12 folder, or unpack the zip there. The page checks X-Plane 12 and FlyWithLua NG first.</p></div></div>
+<div class="card step"><img src="{{icon:aircraft}}" width="58" height="58"><div><b>3. Start X-Plane</b><p>Or choose Plugins → FlyWithLua → Reload all Lua script files. It works at once.</p></div></div>
+<div class="card step"><img src="{{icon:controls}}" width="58" height="58"><div><b>4. Open the settings (optional)</b><p>Plugins → FlyWithLua → FlyWithLua Macros → “TarmacView: settings”.</p></div></div>
+</div>
+
+<div class="row" style="margin-bottom:22px"><div style="width:1000px"><h2>SEEN FROM THE COCKPIT</h2><div class="card shots" style="height:280px">
+<div class="shot"><img src="../docs/view_turned_left.jpg"><b>Turning left</b><span>Up to 15° by default.</span></div>
+<div class="shot"><img src="../docs/view_straight_ahead.jpg"><b>Straight ahead</b><span>On the runway, and steering straight.</span></div>
+<div class="shot"><img src="../docs/view_turned_right.jpg"><b>Turning right</b><span>Maximum adjustable to 35°.</span></div></div></div>
+<div style="flex:1"><h2>WHAT IT FOLLOWS</h2><div class="card" style="height:280px"><div class="fills">
+<span><i>✓</i>Yaw axis (pedals, twist stick)</span><span><i>✓</i>Tiller axis</span><span><i>✓</i>Nosewheel angle</span><span><i>✓</i>Actual turn rate (automatic)</span></div>
+<p class="grey" style="font-size:14.5px;padding:6px 26px 0">The largest of the four counts. The turn rate also covers differential braking, pushback tugs and taxi plugins.</p></div></div></div>
+
+<div class="row" style="margin-bottom:22px">
+<div class="card feat"><img src="{{icon:turn}}" width="76" height="76"><div><b>Looks into the turn</b><p>Standard 3D cockpit view, or an X-Camera with its Script ID.</p></div></div>
+<div class="card feat"><img src="{{icon:runway}}" width="76" height="76"><div><b>Straight on the runway</b><p>Above 35 kt the view stays straight ahead, on takeoff and landing roll.</p></div></div>
+<div class="card feat"><img src="{{icon:head}}" width="76" height="76"><div><b>Friendly to head tracking</b><p>Mouse look, TrackIR, OpenTrack or Tobii? TarmacView backs off for a moment.</p></div></div>
+<div class="card feat"><img src="{{icon:aircraft}}" width="76" height="76"><div><b>Any aircraft</b><p>No setup per aircraft. Settings and a debug log for when you need them.</p></div></div>
+</div>
+
+<div class="card warn"><p><b>Needs X-Plane 12.</b> And FlyWithLua NG. It does not work with X-Plane 11.</p><p><b>VR is off by default.</b> In VR you turn your own head. Switch on “Also in VR” to use it anyway (not tested yet).</p><p><b>Your settings stay.</b> Updates never overwrite your TarmacView.ini.</p></div>
+<footer><span>Settings: Plugins → FlyWithLua → FlyWithLua Macros → <b>“TarmacView: settings”</b></span><span>Part of <b>TarmacXP</b> · Your guide on the ground</span></footer>
+</body></html>
