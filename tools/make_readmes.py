@@ -12,7 +12,7 @@ import re
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HERE, "Scripts", "TarmacView")
-LICENSE = "## License\n\nTarmacView is licensed under the Mozilla Public License, version 2.0 (https://www.mozilla.org/MPL/2.0/).\n"
+LICENSE = "## License\n\nTarmacView is licensed under the Mozilla Public License, version 2.0 (https://www.mozilla.org/MPL/2.0/). The license text is in the file LICENSE in this folder.\n"
 
 
 def updater_markdown(text):

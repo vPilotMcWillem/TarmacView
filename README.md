@@ -23,6 +23,7 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
     ├── skunkcrafts_updater_config.txt  <- SkunkCrafts Updater
+    ├── LICENSE                      <- the license (MPL 2.0)
     └── README.md
 ```
 
@@ -131,6 +132,6 @@ All datarefs are looked up once and cached. Tiller axes, steering gears and the 
 
 ## License
 
-TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
+TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE). The license text is also installed with TarmacView, in `Scripts/TarmacView/LICENSE`.
 
 <a href="https://paypal.me/WillemvandenBerg"><img src="docs/TarmacView_donate.png" alt="Donate with PayPal" width="220"></a>

@@ -18,6 +18,7 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
     ├── skunkcrafts_updater_config.txt  <- SkunkCrafts Updater
+    ├── LICENSE                      <- the license (MPL 2.0)
     └── README.md
 
 3. Start X-Plane: start X-Plane 12, or choose Plugins → FlyWithLua → Reload all Lua script files. TarmacView works at once: no setup, any aircraft, any controls.
@@ -115,4 +116,4 @@ CHANGES
 
 LICENSE
 
-TarmacView is licensed under the Mozilla Public License, version 2.0 (https://www.mozilla.org/MPL/2.0/).
+TarmacView is licensed under the Mozilla Public License, version 2.0 (https://www.mozilla.org/MPL/2.0/). The license text is in the file LICENSE in this folder.
