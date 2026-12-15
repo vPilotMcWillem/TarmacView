@@ -28,7 +28,7 @@ The page first checks:
 
 Only if all three are right, it writes TarmacView's own files into `Resources/plugins/FlyWithLua/Scripts`. If something is wrong, it tells you what and **writes nothing**. An existing `TarmacView.ini` (your settings) and `TarmacView_debug.log` are never overwritten.
 
-**Other browsers (Firefox, Safari):** they have no folder picker. Download the zip from the install page, unpack it in your X-Plane 12 folder and let it merge with the folders there. Every file lands in `Resources/plugins/FlyWithLua/Scripts`. When you update by hand, keep your own `TarmacView.ini`.
+**Other browsers (Firefox, Safari):** they have no folder picker. Download the zip from the install page, unpack it in your X-Plane 12 folder and let it merge with the folders there. Updating by hand? Keep your own `TarmacView.ini` and `TarmacView_debug.log`. Every file lands in `Resources/plugins/FlyWithLua/Scripts`. When you update by hand, keep your own `TarmacView.ini`.
 
 **Manual alternative:** copy the contents of the `Scripts` folder of this project into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
 
@@ -40,7 +40,11 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── icons/                       <- the pictures in the settings window
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
+    ├── skunkcrafts_updater_config.txt    <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_oncelist.txt  <- SkunkCrafts Updater
+    ├── changelog.txt                <- what changed per version
     ├── LICENSE                      <- the license (MPL 2.0)
+    ├── readme.txt                   <- short readme
     └── README.md
 ```
 

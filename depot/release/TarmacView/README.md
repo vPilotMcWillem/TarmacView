@@ -7,7 +7,7 @@ FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the
 Open the **[install page](https://vpilotmcwillem.github.io/TarmacView/install.html)** and follow its four steps:
 
 1. **Get FlyWithLua NG:** the free X-Plane 12 plugin that runs TarmacView. Skip this step if you already have it. TarmacView needs **X-Plane 12** and **FlyWithLua NG**.
-2. **Install TarmacView:** choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into `Resources/plugins/FlyWithLua/Scripts`. An existing `TarmacView.ini` (your settings) is never overwritten.
+2. **Install TarmacView:** choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into `Resources/plugins/FlyWithLua/Scripts`. An existing `TarmacView.ini` (your settings) is never overwritten. When you unpack the zip by hand, keep your own `TarmacView.ini` and `TarmacView_debug.log`.
    *Manual alternative:* copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
 
 ```
@@ -18,8 +18,11 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── icons/                       <- the pictures in the settings window
     ├── TarmacView.ini               <- settings
     ├── TarmacView_debug.log         <- debug log
-    ├── skunkcrafts_updater_config.txt  <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_config.txt    <- SkunkCrafts Updater
+    ├── skunkcrafts_updater_oncelist.txt  <- SkunkCrafts Updater
+    ├── changelog.txt                <- what changed per version
     ├── LICENSE                      <- the license (MPL 2.0)
+    ├── readme.txt                   <- short readme
     └── README.md
 ```
 
