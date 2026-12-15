@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 # If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
-"""Make docs/TarmacView_Infographic.png and Documentation/TarmacView_Guide.pdf.
+"""Make docs/TarmacView_Infographic.png, the small donate button docs/TarmacView_donate.png and Documentation/TarmacView_Guide.pdf.
 
 Usage:  python3 tools/make_docs.py [TarmacXP folder]          (default: ../TarmacXP next to this project)
 Needs:  Google Chrome (or set CHROME to a Chrome/Chromium program), an internet connection (the Inter font) and  pip install markdown
@@ -89,7 +89,16 @@ a{color:#0F5FD6} blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid
 img.shot{width:100%;border-radius:6px;border:1px solid #D6DEE6;margin:6px 0}"""
 
 
+DONATE = ("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Inter:wght@700&display=block\"><style>"
+          "html,body{margin:0;background:transparent}"
+          "div{box-sizing:border-box;width:220px;height:56px;border-radius:28px;border:2px solid #2C4170;background:linear-gradient(#16243F,#0A0F1C);"
+          "display:flex;align-items:center;justify-content:center;gap:10px;color:#EDFAFF;font:700 17px Inter,sans-serif}"
+          "i{color:#FFB323;font-style:normal;font-size:20px}</style></head><body><div><i>&#9829;</i>Support TarmacView</div></body></html>")
+
+
 def main(brand):
+    chrome(DONATE, "--window-size=220,56", "--force-device-scale-factor=2", "--default-background-color=00000000",
+           "--screenshot=" + os.path.join(PICS, "TarmacView_donate.png"))
     with open(os.path.join(DOC, "infographic.html"), encoding="utf-8") as fh:
         page = fh.read()
     page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: uri(os.path.join(brand, ICONS[m.group(1)])) if m.group(1) in ICONS else m.group(0), page)
