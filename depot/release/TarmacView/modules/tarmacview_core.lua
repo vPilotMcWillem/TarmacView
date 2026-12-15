@@ -1,11 +1,13 @@
+-- This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+-- If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 -- TarmacView: the cockpit view turns with your steering input while taxiing.
 -- No configuration needed: turns the standard X-Plane 3D cockpit view (pilots_head_psi).
 -- With X-Camera: on a camera with the configured Script ID, via the X-Camera offset.
 -- Also in VR (setting "use_vr"); off while something else (mouse, head tracking) moves the head.
 -- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "TarmacView: settings"
 -- Loaded by Scripts/TarmacView.lua. This file: Scripts/TarmacView/modules/tarmacview_core.lua
--- (kept up to date by SkunkCrafts Updater). Files in Scripts/TarmacView/: TarmacView.ini, TarmacView_debug.log, README.md
-local VERSION = "2.2"
+-- (kept up to date by SkunkCrafts Updater). Files in Scripts/TarmacView/: TarmacView.ini, TarmacView_debug.log, icons/ (pictures for the settings window), README.md
+local VERSION = "2.3"
 
 -- ---------------------------------------------------------------------------
 -- Folder and files
@@ -332,8 +334,97 @@ do_every_frame("tarmacview_frame()")
 local wnd = nil
 local dirty = false
 
+-- Tarmac house style (colours from TarmacXP/brand/brand.json). ImGui wants 0xAABBGGRR.
+local function abgr(hex)
+    local r, g, b = math.floor(hex / 65536) % 256, math.floor(hex / 256) % 256, hex % 256
+    return 0xFF000000 + b * 65536 + g * 256 + r
+end
+local BRAND = {
+    ink = 0xEDFAFF, grey = 0xB3BCBD, yellow = 0xFFB323, edge = 0x2C4170, navy = 0x16243F,
+    blue = 0x1E8CFF, blue_light = 0x5FD3FF, blue_dark = 0x0F5FD6, route_a = 0x0FB5E8,
+}
+local STYLE = {   -- ImGui colour name -> brand colour
+    { "Text", "ink" }, { "TextDisabled", "grey" }, { "Border", "edge" }, { "Separator", "edge" },
+    { "FrameBg", "navy" }, { "FrameBgHovered", "edge" }, { "FrameBgActive", "blue_dark" },
+    { "CheckMark", "blue_light" }, { "SliderGrab", "blue" }, { "SliderGrabActive", "blue_light" },
+    { "Button", "blue_dark" }, { "ButtonHovered", "blue" }, { "ButtonActive", "route_a" },
+    { "Header", "edge" }, { "HeaderHovered", "blue_dark" }, { "HeaderActive", "blue" },
+}
+local styled = 0
+local function push_color(name, brand)
+    local col = imgui.constant and imgui.constant.Col and imgui.constant.Col[name]
+    if not col then return false end
+    imgui.PushStyleColor(col, abgr(BRAND[brand]))
+    return true
+end
+local function push_style()
+    for _, s in ipairs(STYLE) do
+        if push_color(s[1], s[2]) then styled = styled + 1 end
+    end
+end
+local function pop_style()
+    if styled > 0 then imgui.PopStyleColor(styled) styled = 0 end
+end
+
+-- Brand icons (copied from TarmacXP, 64 px). Only used when this FlyWithLua can show pictures
+-- and the file is a real PNG: a bad picture would make FlyWithLua stop the whole script.
+local ICON_PX = 24
+local ICON_FILES = {
+    app     = "icons/TarmacView_icon_64.png",
+    aircraft = "icons/view_any_aircraft_64.png",
+    turning = "icons/view_look_into_turn_64.png",
+    runway  = "icons/view_straight_on_runway_64.png",
+    sources = "icons/view_any_controls_64.png",
+    camera  = "icons/view_head_tracking_64.png",
+}
+local tex = {}
+local function is_png(path)
+    local fh = io.open(path, "rb")
+    if not fh then return false end
+    local head = fh:read(8)
+    fh:close()
+    return head == "\137PNG\r\n\26\n"
+end
+local function load_icons()
+    if type(float_wnd_load_image) ~= "function" or type(imgui.Image) ~= "function" then return end
+    for key, rel in pairs(ICON_FILES) do
+        if not tex[key] and is_png(BASE .. rel) then
+            local ok, id = pcall(float_wnd_load_image, BASE .. rel)
+            if ok and id then tex[key] = id end
+        end
+    end
+end
+local function unload_icons()
+    if type(float_wnd_delete_image) == "function" then
+        for _, id in pairs(tex) do pcall(float_wnd_delete_image, id) end
+    end
+    tex = {}
+end
+
+local function icon(key)
+    if not tex[key] then return false end
+    imgui.Image(tex[key], ICON_PX, ICON_PX)
+    imgui.SameLine()
+    local ok, y = pcall(imgui.GetCursorPosY)      -- centre the text next to the picture
+    if ok and type(y) == "number" then imgui.SetCursorPosY(y + 4) end
+    return true
+end
+local function heading(key, text)
+    imgui.Spacing()
+    icon(key)
+    if push_color("Text", "yellow") then
+        imgui.TextUnformatted(text)
+        imgui.PopStyleColor(1)
+    else
+        imgui.TextUnformatted(text)
+    end
+end
+
+local imgui_slider_width = 175
 local function slider(label, key, lo, hi, fmt)
+    imgui.PushItemWidth(imgui_slider_width)
     local changed, v = imgui.SliderFloat(label, cfg[key], lo, hi, fmt)
+    imgui.PopItemWidth()
     if changed then cfg[key] = v dirty = true end
 end
 local function check(label, key)
@@ -347,10 +438,17 @@ local function check(label, key)
 end
 
 local function build_inner()
-    imgui.TextUnformatted("Mode: " .. mode .. string.format("   angle: %+.1f deg", current))
+    icon("app")
+    imgui.TextUnformatted("TarmacView " .. VERSION)
+    imgui.SameLine()
+    if push_color("Text", "grey") then
+        imgui.TextUnformatted(" Mode: " .. mode .. string.format("   angle: %+.1f deg", current))
+        imgui.PopStyleColor(1)
+    end
     imgui.Separator()
     check("Enabled", "enabled")
-    imgui.TextUnformatted("Turning")
+
+    heading("turning", "Turning")
     slider("Max angle (deg)", "max_deg", 0, 35, "%.0f")
     slider("Curve (1 = linear)", "curve", 0.5, 3, "%.2f")
     slider("Follow speed (s, higher = slower)", "smooth_sec", 0, 2, "%.2f")
@@ -358,29 +456,39 @@ local function build_inner()
     check("Invert direction", "invert")
     check("Only on the ground", "only_on_ground")
     imgui.Separator()
-    imgui.TextUnformatted("Runway")
+
+    heading("runway", "Runway")
     slider("Speed for straight view (kt)", "runway_kt", 10, 100, "%.0f")
     slider("Angle on the runway (deg)", "runway_deg", 0, 45, "%.0f")
     slider("Return delay (s)", "back_delay_s", 0, 10, "%.1f")
     imgui.Separator()
-    imgui.TextUnformatted("Sources")
+
+    heading("sources", "Sources")
     check("Yaw axis (pedals, twist)", "use_yaw")
     check("Tiller axis", "use_tiller")
     check("Nosewheel angle", "use_wheel")
     check("Actual turn rate (automatic)", "use_turn")
     slider("Turn rate for full angle (deg/s)", "turn_full_dps", 3, 30, "%.0f")
-    imgui.TextUnformatted(string.format("  now: yaw %+.2f  tiller %+.2f  wheel %+.2f  turn %+.2f",
-        dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn))
+    if push_color("Text", "grey") then
+        imgui.TextUnformatted(string.format("now: yaw %+.2f  tiller %+.2f  wheel %+.2f  turn %+.2f",
+            dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn))
+        imgui.PopStyleColor(1)
+    end
     imgui.Separator()
-    imgui.TextUnformatted("Camera")
+
+    heading("camera", "Camera")
     check("Standard 3D cockpit view", "use_standard")
     check("Also in VR", "use_vr")
     slider("Yield to mouse/head tracking (s)", "yield_s", 0.2, 5, "%.1f")
     check("X-Camera", "use_xcamera")
+    imgui.PushItemWidth(imgui_slider_width)
     local changed, v = imgui.SliderInt("X-Camera Script ID", math.floor(cfg.xcamera_id), 1, 999, "%d")
+    imgui.PopItemWidth()
     if changed then cfg.xcamera_id = v dirty = true end
     imgui.Separator()
+
     check("Debug log (TarmacView_debug.log)", "debug")
+    imgui.Spacing()
     if imgui.Button("Save") then save_ini() dirty = false end
     imgui.SameLine()
     if imgui.Button("Defaults") then
@@ -388,7 +496,13 @@ local function build_inner()
         log_close()
         dirty = true
     end
-    if dirty then imgui.SameLine() imgui.TextUnformatted("(not saved)") end
+    if dirty then
+        imgui.SameLine()
+        if push_color("Text", "yellow") then
+            imgui.TextUnformatted("(not saved)")
+            imgui.PopStyleColor(1)
+        end
+    end
 end
 
 local build_error = nil
@@ -398,7 +512,11 @@ function tarmacview_build(w, x, y)
         imgui.TextUnformatted(build_error)
         return
     end
-    local ok, err = pcall(build_inner)
+    local ok, err = pcall(function()
+        push_style()
+        build_inner()
+    end)
+    pop_style()
     if not ok then
         build_error = tostring(err)
         logMsg("TarmacView window error: " .. build_error)
@@ -407,12 +525,14 @@ end
 
 function tarmacview_onclose(w)
     if dirty then save_ini() dirty = false end
+    unload_icons()
     wnd = nil
 end
 
 function tarmacview_show()
     if wnd then return end
-    wnd = float_wnd_create(430, 690, 1, true)
+    load_icons()
+    wnd = float_wnd_create(490, 770, 1, true)
     float_wnd_set_title(wnd, "TarmacView " .. VERSION)
     float_wnd_set_imgui_builder(wnd, "tarmacview_build")
     float_wnd_set_onclose(wnd, "tarmacview_onclose")
@@ -422,6 +542,7 @@ function tarmacview_hide()
     if wnd then
         float_wnd_destroy(wnd)
         wnd = nil
+        unload_icons()
         if dirty then save_ini() dirty = false end
     end
 end
