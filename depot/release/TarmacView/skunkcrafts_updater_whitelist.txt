@@ -1,9 +1,9 @@
 LICENSE|2307409528
-README.md|3440158672
+README.md|2359088864
 TarmacView.ini|-1
 TarmacView_debug.log|-1
 changelog.txt|3684158406
-readme.txt|1066268470
+readme.txt|4212370891
 icons/TarmacView_icon_64.png|3069786650
 icons/view_any_aircraft_64.png|3374443372
 icons/view_any_controls_64.png|3657647555
