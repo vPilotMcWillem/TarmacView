@@ -19,7 +19,7 @@ def updater_markdown(text):
     text = text.split("## Documentation")[0].rstrip() + "\n\n" + LICENSE
     out = []
     for line in text.split("\n"):
-        if line.startswith("![") or line.startswith("| ![") or line.startswith("| Turning left"):
+        if line.startswith("![") or line.startswith("[![") or line.startswith("<a href") or line.startswith("| ![") or line.startswith("| Turning left"):
             continue
         if line.startswith("|---|---|---|") and out and out[-1].strip() == "":
             continue
