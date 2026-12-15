@@ -86,6 +86,8 @@ h3{break-after:avoid}
 td code{white-space:nowrap} code{font-size:9pt;background:#E9EFF5;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere} pre{background:#16243F;color:#EDFAFF;border-radius:8px;padding:10px 14px} pre code{background:none;color:inherit}
 table{width:100%;border-collapse:collapse;margin:10px 0} th{background:#16243F;color:#EDFAFF;text-align:left} th,td{padding:6px 8px;border-bottom:1px solid #D6DEE6;vertical-align:top} tr{break-inside:avoid}
 a{color:#0F5FD6} blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid #FFB323;background:#E9EFF5} hr{border:0;border-top:1px solid #D6DEE6} footer{margin-top:26px;border-top:1px solid #D6DEE6;padding-top:8px;font-size:9pt;color:#4A5568}
+.contents{break-after:page} .contents-title{margin-top:0} .contents .toc ul{list-style:none;margin:0;padding:0} .contents .toc ul ul{margin:2px 0 6px 22px}
+.contents .toc li{margin:5px 0} .contents .toc>ul>li>a{font-weight:700;font-size:11.5pt} .contents .toc a{text-decoration:none;color:#0F5FD6}
 img.shot{width:100%;border-radius:6px;border:1px solid #D6DEE6;margin:6px 0}"""
 
 
@@ -106,14 +108,16 @@ def main(brand):
     chrome(page, "--window-size=1680,1066", "--force-device-scale-factor=2", "--screenshot=" + os.path.join(PICS, "TarmacView_Infographic.png"))
 
     with open(os.path.join(DOC, "TarmacView_MANUAL.md"), encoding="utf-8") as fh:
-        body = markdown.markdown(prepare(fh.read()), extensions=["tables", "fenced_code", "toc", "sane_lists"], tab_length=3)
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-3"}}, tab_length=3)
+        body = md.convert(prepare(fh.read()))
+    contents = '<div class="contents"><h2 class="contents-title">Contents</h2>' + md.toc + "</div>"
     cover = ('<div class="cover"><img class="ico" src="%s"><img class="mark" src="%s"><h2>User manual</h2><p>Version %s · for X-Plane 12 with FlyWithLua NG</p></div>'
              % (uri(os.path.join(brand, ICONS["view"])), uri(os.path.join(brand, WORDMARK)), version()))
     chrome('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TarmacView for X-Plane 12 — User Manual</title>'
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400;1,800&display=block"><style>' + CSS + "</style></head><body>"
            + cover + '<div class="info"><img src="../docs/TarmacView_Infographic.png"></div>'
-           + body + "<footer>TarmacView · part of TarmacXP · github.com/vPilotMcWillem/TarmacView</footer></body></html>",
-           "--no-pdf-header-footer", "--print-to-pdf=" + os.path.join(DOC, "TarmacView_Guide.pdf"))
+           + contents + body + "<footer>TarmacView · part of TarmacXP · github.com/vPilotMcWillem/TarmacView</footer></body></html>",
+           "--no-pdf-header-footer", "--generate-pdf-document-outline", "--print-to-pdf=" + os.path.join(DOC, "TarmacView_Guide.pdf"))
     print("infographic and guide made")
 
 
