@@ -137,7 +137,7 @@ Please include:
 ## Documentation
 
 - [User guide (PDF)](Documentation/TarmacView_Guide.pdf): the same steps as the install page and the infographic.
-- [Install page](install.html) and the [infographic](docs/TarmacView_Infographic.png).
+- The [infographic](docs/TarmacView_Infographic.png).
 
 ## License
 
