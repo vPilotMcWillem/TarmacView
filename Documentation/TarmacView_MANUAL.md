@@ -1,6 +1,6 @@
 # TarmacView for X-Plane 12: user manual
 
-TarmacView is a FlyWithLua script for X-Plane 12. While you taxi, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft, including the Zibo Boeing 737-800, the ToLiss Airbus aircraft, the FlightFactor aircraft and the Cessna 172, and with any joystick, yaw or tiller setup.
+TarmacView is a FlyWithLua script for X-Plane 12. While you taxi, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with the most common aircraft, for example the Zibo Boeing 737-800, the ToLiss Airbus aircraft, the FlightFactor and Aerobask aircraft and the Laminar Research default aircraft, and with any joystick, yaw or tiller setup.
 
 ## 1. What you need
 
@@ -67,7 +67,7 @@ Steps 3 and 4 of the install page.
 
 ### Start X-Plane
 
-Start X-Plane 12. Is it running already? Choose **Plugins → FlyWithLua → Reload all Lua script files**. TarmacView works at once: no setup, any aircraft, any controls.
+Start X-Plane 12. Is it running already? Choose **Plugins → FlyWithLua → Reload all Lua script files**. TarmacView works at once: no setup, the most common aircraft, any controls.
 
 ### Open the settings (optional)
 
