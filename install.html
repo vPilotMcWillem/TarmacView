@@ -134,19 +134,16 @@
   // Looks only. Throws a message for the user when this is not X-Plane 12 with FlyWithLua NG. Nothing is written.
   async function check(root) {
     var app = await has(root, "X-Plane.exe", "file") || await has(root, "X-Plane.app", "dir") || await has(root, "X-Plane-x86_64", "file");
-    if (!app || !await has(root, "Resources", "dir")) throw fail("“" + root.name + "” is not the X-Plane folder. Choose the folder with the X-Plane app in it. Nothing has been changed.");
-    if (!await has(root, "Log.txt", "file")) throw fail("X-Plane has not been started in this folder yet, so its version cannot be checked. Start X-Plane 12 once, close it, and choose the folder again. Nothing has been changed.");
-    var log = await (await root.getFileHandle("Log.txt")).getFile(), text = await log.slice(0, 400000).text();
-    var m = /X-Plane\s+(?:Version\s+)?(\d+)\.\d+/.exec(text.slice(0, 2000));
-    if (!m) throw fail("The X-Plane version could not be read from Log.txt. Start X-Plane 12 once, close it, and choose the folder again. Nothing has been changed.");
-    if (Number(m[1]) !== 12) throw fail("This is X-Plane " + m[1] + ". TarmacView needs X-Plane 12. Nothing has been changed.");
+    if (!app || !await has(root, "Resources", "dir")) throw fail("“" + root.name + "” is not the X-Plane folder. Choose the folder with the X-Plane app in it.");
+    if (await has(root, "Log.txt", "file")) {
+      var head = await (await (await root.getFileHandle("Log.txt")).getFile()).slice(0, 400).text(), m = /X-Plane (\d+)\./.exec(head);
+      if (m && Number(m[1]) < 12) throw fail("This is X-Plane " + m[1] + ". TarmacView needs X-Plane 12.");
+    }
     var resources = await root.getDirectoryHandle("Resources");
-    if (!await has(resources, "plugins", "dir")) throw fail("The folder Resources/plugins is missing in “" + root.name + "”. Nothing has been changed.");
+    if (!await has(resources, "plugins", "dir")) throw fail("The folder Resources/plugins is missing in “" + root.name + "”.");
     var plugins = await resources.getDirectoryHandle("plugins");
     if (!await has(plugins, "FlyWithLua", "dir") || !await has(await plugins.getDirectoryHandle("FlyWithLua"), "Scripts", "dir"))
-      throw fail("FlyWithLua NG is not installed yet. Install it first (step 1), start X-Plane 12 once, then choose the folder again. Nothing has been changed.");
-    if (!/FlyWithLua[ .]NG/i.test(text))
-      throw fail("FlyWithLua NG was not found in the X-Plane log. Install FlyWithLua NG (step 1), start X-Plane 12 once, close it, then choose the folder again. Nothing has been changed.");
+      throw fail("FlyWithLua NG is not installed yet. Install it first (step 1), then choose the folder again. Nothing has been changed.");
   }
 
   // Reads the zip with the browser's own inflate; every path must stay inside FlyWithLua/Scripts.
