@@ -2,7 +2,7 @@
 
 # TarmacView 2.3
 
-FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft, including the Zibo Boeing 737-800 and the ToLiss Airbus aircraft, and with any joystick, yaw or tiller setup.
+FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with any aircraft, including the Zibo Boeing 737-800, the ToLiss Airbus aircraft, the FlightFactor aircraft and the Cessna 172, and with any joystick, yaw or tiller setup.
 
 ![TarmacView infographic](docs/TarmacView_Infographic.png)
 
