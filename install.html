@@ -65,19 +65,21 @@
 
   <section class="step">
     <h2><!-- icon:view --><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs><linearGradient id="i3-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16243F"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><linearGradient id="i3-rt" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#0FB5E8"/><stop offset="1" stop-color="#3D8BFF"/></linearGradient><filter id="i3-gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/><feComponentTransfer result="b"><feFuncA type="linear" slope="1.7" intercept="-.5"/></feComponentTransfer><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="i3-c"><rect width="512" height="512" rx="112"/></clipPath><radialGradient id="i3-fd" cx="256" cy="256" r="256" gradientUnits="userSpaceOnUse"><stop offset=".75" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></radialGradient><filter id="i3-ko" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="8"/></filter><filter id="i3-sf"><feGaussianBlur stdDeviation=".6"/></filter><mask id="i3-m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#i3-fd)"/><g filter="url(#i3-ko)"><g filter="url(#i3-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i3-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></mask></defs><g clip-path="url(#i3-c)"><rect width="512" height="512" fill="url(#i3-bg)"/><g mask="url(#i3-m)" opacity=".9"><g filter="url(#i3-sf)"><path d="M0 560 C 140 288, 265 145, 560 110" fill="none" stroke="#FFB323" stroke-width="12"/><path d="M140 560 C 140 372, 335 285, 560 250" fill="none" stroke="#FFB323" stroke-width="12"/></g></g><g filter="url(#i3-gl)"><path d="M150 150 A 150 110 0 0 1 362 150" fill="none" stroke="#FFB323" stroke-width="22" stroke-linecap="round"/><path d="M342 112 L 392 158 L 328 176 Z" fill="#FFB323" stroke="#FFB323" stroke-width="10" stroke-linejoin="round"/><path d="M86 300 Q 256 150 426 300 Q 256 450 86 300 Z" fill="none" stroke="#EDFAFF" stroke-width="28" stroke-linejoin="round"/><circle cx="256" cy="300" r="64" fill="url(#i3-rt)"/><circle cx="256" cy="300" r="26" fill="#0A0F1C"/></g></g></svg><!-- /icon -->Step 2 · Install TarmacView</h2>
-    <p>Close X-Plane, download the installer and double-click it. It finds your <strong>X-Plane 12</strong> folder, checks it and
-       puts TarmacView's own files into <code>Resources/plugins/FlyWithLua/Scripts</code>. Your <code>TarmacView.ini</code> (your settings) is never overwritten. For Windows, with every browser.</p>
-    <div class="row"><a class="btn" href="Install_TarmacView.cmd" download>Download installer</a></div>
-    <div class="note">Your browser may ask about the file: choose <strong>Keep</strong>. Windows may warn when you open it: choose <strong>More info</strong> and
-       <strong>Run anyway</strong> (or <strong>Run</strong>). The installer is plain text: you can open it in Notepad and read it.</div>
     <div id="xp-pick" hidden>
-      <p style="margin-top:16px">In Chrome or Edge this page can also do it: click the button and choose your X-Plane 12 folder.</p>
-      <div class="row"><button class="btn secondary" id="xp-choose" type="button">Choose X-Plane folder</button></div>
+      <p>Close X-Plane, click the button and choose your <strong>X-Plane 12</strong> folder, the one with the X-Plane app in it.
+         Your browser asks for permission. The page checks that it is X-Plane 12 with FlyWithLua NG, and only then
+         writes TarmacView's own files into <code>Resources/plugins/FlyWithLua/Scripts</code>.
+         An existing <code>TarmacView.ini</code> (your settings) is never overwritten.</p>
+      <div class="row"><button class="btn" id="xp-choose" type="button">Choose X-Plane folder</button></div>
       <div class="note" id="xp-status" role="status" hidden></div>
     </div>
+    <div class="note" id="xp-nopicker" hidden>
+      No "Choose X-Plane folder" button? Your browser has no folder picker. Chrome and Edge have one; Brave switches it off.
+      Use Chrome or Edge, or the zip below. In Brave you can switch it on at <code>brave://flags/#file-system-access-api</code> and restart Brave.
+    </div>
     <details id="xp-manual">
-      <summary>Install with a zip file (by hand, also macOS and Linux)</summary>
-      <p style="margin-top:8px">Unpack the zip in your X-Plane 12 folder, the one with the X-Plane app in it, and let it merge with the folders there.
+      <summary>Install with a zip file</summary>
+      <p style="margin-top:8px">Works in every browser. Unpack the zip in your X-Plane 12 folder, the one with the X-Plane app in it, and let it merge with the folders there.
          Every file lands in <code>Resources/plugins/FlyWithLua/Scripts</code>. When you update by hand, keep your own <code>TarmacView.ini</code> and <code>TarmacView_debug.log</code>.</p>
       <div class="row"><a class="btn secondary" href="TarmacView_XPlane.zip" download>Download the zip</a></div>
     </details>
@@ -111,14 +113,14 @@
 </main>
 
 <script>
-// Step 2, extra for Chrome and Edge: put TarmacView in the X-Plane folder the user picks (File System Access API: Chrome, Edge, Opera).
-// Without a folder picker (Brave, Firefox, Safari) the installer or the zip is used.
+// Step 2: put TarmacView in the X-Plane folder the user picks (File System Access API: Chrome, Edge, Opera).
+// Firefox and Safari have no folder picker: they get the zip, which holds the same files.
 (function () {
   var ZIP = "TarmacView_XPlane.zip", PREFIX = "Resources/plugins/FlyWithLua/Scripts/";
   var KEEP = ["Resources/plugins/FlyWithLua/Scripts/TarmacView/TarmacView.ini",          // the user's settings
               "Resources/plugins/FlyWithLua/Scripts/TarmacView/TarmacView_debug.log"];   // and their log: never overwritten
   var status = document.getElementById("xp-status"), button = document.getElementById("xp-choose");
-  if (!window.showDirectoryPicker) return;
+  if (!window.showDirectoryPicker) { document.getElementById("xp-nopicker").hidden = false; document.getElementById("xp-manual").open = true; return; }
   document.getElementById("xp-pick").hidden = false;
 
   function say(text) { status.hidden = false; status.textContent = text; }
