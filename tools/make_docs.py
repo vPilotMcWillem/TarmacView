@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 # If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
-"""Make docs/TarmacView_Infographic.png, the small donate button docs/TarmacView_donate.png and Documentation/TarmacView_Guide.pdf.
+"""Make docs/TarmacView_Infographic.png, the small donate button docs/TarmacView_donate.png and Scripts/TarmacView/TarmacView_Guide.pdf.
 
 Usage:  python3 tools/make_docs.py [TarmacXP folder]          (default: ../TarmacXP next to this project)
 Needs:  Google Chrome (or set CHROME to a Chrome/Chromium program), an internet connection (the Inter font) and  pip install markdown
@@ -119,7 +119,7 @@ def main(brand):
            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400;1,800&display=block"><style>' + CSS + "</style></head><body>"
            + cover + '<div class="info"><img src="../docs/TarmacView_Infographic.png"></div>'
            + contents + body + "<footer>TarmacView · part of TarmacXP · github.com/vPilotMcWillem/TarmacView</footer></body></html>",
-           "--no-pdf-header-footer", "--generate-pdf-document-outline", "--print-to-pdf=" + os.path.join(DOC, "TarmacView_Guide.pdf"))
+           "--no-pdf-header-footer", "--generate-pdf-document-outline", "--print-to-pdf=" + os.path.join(HERE, "Scripts", "TarmacView", "TarmacView_Guide.pdf"))
     print("infographic and guide made")
 
 

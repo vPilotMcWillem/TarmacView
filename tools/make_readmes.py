@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 # If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
-"""Make the two readme files that SkunkCrafts Updater shows, from the one README.md.
+"""Make the readme file that SkunkCrafts Updater shows (readme.txt), from the one README.md.
 
 Usage:  python3 tools/make_readmes.py
 
-Writes Scripts/TarmacView/README.md (no pictures, no links into the repository) and
-Scripts/TarmacView/readme.txt (the same as plain text). Edit README.md, never these two."""
+Writes Scripts/TarmacView/readme.txt (no pictures, no links into the repository, as plain text).
+Edit README.md, never readme.txt."""
 import os
 import re
 
@@ -61,11 +61,9 @@ def main():
     with open(os.path.join(HERE, "README.md"), encoding="utf-8") as fh:
         text = fh.read().replace("\r\n", "\n")
     md = updater_markdown(text)
-    with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="") as fh:
-        fh.write(md)
     with open(os.path.join(OUT, "readme.txt"), "w", encoding="utf-8", newline="") as fh:
         fh.write(plain(md))
-    print("readme files made")
+    print("readme.txt made")
 
 
 if __name__ == "__main__":
