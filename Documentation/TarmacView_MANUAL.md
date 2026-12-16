@@ -182,11 +182,23 @@ Close X-Plane and delete `TarmacView.lua` and the `TarmacView` folder in `Resour
 
 TarmacView is licensed under the [Mozilla Public License, version 2.0](https://www.mozilla.org/MPL/2.0/). The license text is in the file `LICENSE`: in the `TarmacView` folder next to the script (`Resources/plugins/FlyWithLua/Scripts/TarmacView/LICENSE`, installed with TarmacView and kept up to date by the updater), and in the root of the project.
 
-## 12. Support the project
+## 12. The Tarmac suite
+
+Tarmac is a suite for X-Plane 12: **TarmacPilot** (taxis your aircraft), **TarmacView** (your view looks into the turn), **TarmacSync** (real flight data in SimBrief and the taxi bar) and **TarmacXP**, the brand and OBS kit. Every product works **on its own**: you never need another one. They also work **together**. Where they do, it happens by itself, as described here.
+
+| Product | Together with TarmacView |
+|---|---|
+| **TarmacPilot** | TarmacPilot steers the nose wheel while it taxis. TarmacView turns your view with it, because it follows the nosewheel angle and the actual turn rate of the aircraft (chapter 4). There is nothing to link or set up: install both and taxi. |
+| **TarmacSync** | No direct link. You can use both at the same time. |
+| **TarmacXP** | OBS frames, start screens and scenes in the TarmacView style (chapter 14). |
+
+TarmacView lives in FlyWithLua and the other products in XPPython3, so they do not get in each other's way.
+
+## 13. Support the project
 
 TarmacView is free. If you like it and want to support its development, you can donate with PayPal: [paypal.me/WillemvandenBerg](https://paypal.me/WillemvandenBerg). Donating is voluntary and changes nothing in the software.
 
-## 13. Streaming with OBS
+## 14. Streaming with OBS
 
 The brand project **TarmacXP** has ready-made OBS material for TarmacView, so your stream looks like your guide. TarmacView itself shows nothing in OBS: it only turns your cockpit view.
 

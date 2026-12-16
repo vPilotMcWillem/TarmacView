@@ -22,6 +22,7 @@ from brand_icons import HERE, ICONS
 
 DOC = os.path.join(HERE, "Documentation")
 PICS = os.path.join(HERE, "docs")
+EXTRA = {"pilot": "TarmacPilot/icon/TarmacPilot_icon.svg", "view": "TarmacView/icon/TarmacView_icon.svg", "sync": "TarmacSync/icon/TarmacSync_icon.svg"}
 WORDMARK = "TarmacView/logo/TarmacView_wordmark_dark.svg"
 CHROME = next((c for c in (os.environ.get("CHROME"), shutil.which("google-chrome"), shutil.which("chrome"), shutil.which("chromium"),
                            r"C:\Program Files\Google\Chrome\Application\chrome.exe", r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -103,9 +104,10 @@ def main(brand):
            "--screenshot=" + os.path.join(PICS, "TarmacView_donate.png"))
     with open(os.path.join(DOC, "infographic.html"), encoding="utf-8") as fh:
         page = fh.read()
-    page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: uri(os.path.join(brand, ICONS[m.group(1)])) if m.group(1) in ICONS else m.group(0), page)
+    icons = dict(ICONS, **EXTRA)
+    page = re.sub(r"\{\{icon:(\w+)\}\}", lambda m: uri(os.path.join(brand, icons[m.group(1)])) if m.group(1) in icons else m.group(0), page)
     page = page.replace("{{wordmark}}", uri(os.path.join(brand, WORDMARK)))
-    chrome(page, "--window-size=1680,1066", "--force-device-scale-factor=2", "--screenshot=" + os.path.join(PICS, "TarmacView_Infographic.png"))
+    chrome(page, "--window-size=1680,1160", "--force-device-scale-factor=2", "--screenshot=" + os.path.join(PICS, "TarmacView_Infographic.png"))
 
     with open(os.path.join(DOC, "TarmacView_MANUAL.md"), encoding="utf-8") as fh:
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-3"}}, tab_length=3)

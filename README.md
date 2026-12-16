@@ -64,6 +64,10 @@ The screenshots show the default maximum view angle of 15°. It is adjustable up
 
 All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
 
+## Works with the Tarmac suite
+
+TarmacView works on its own, and together with the other Tarmac products. **TarmacPilot** steers the nose wheel and TarmacView turns your view with it, with nothing to set up. **TarmacSync** has no direct link with TarmacView. More in chapter 12 of the guide.
+
 ## Settings
 
 Menu **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**.
@@ -101,7 +105,7 @@ TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcraf
 
 ## Troubleshooting and debug log
 
-The view does not turn, or something else is wrong? See chapter 7 of the user manual.
+The view does not turn, or something else is wrong? See chapter 7 of the user guide (`Documentation/TarmacView_Guide.pdf` in the project).
 
 With **Debug log** on, the script writes `TarmacView_debug.log`:
 - every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
@@ -132,7 +136,7 @@ Please include:
 
 ## Documentation
 
-- [User manual (Markdown)](Documentation/TarmacView_MANUAL.md) and [as a PDF](Documentation/TarmacView_Guide.pdf): the same steps as the install page and the infographic.
+- [User guide (PDF)](Documentation/TarmacView_Guide.pdf): the same steps as the install page and the infographic.
 - [Install page](install.html) and the [infographic](docs/TarmacView_Infographic.png).
 
 ## License
@@ -141,7 +145,7 @@ TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
 
 ## Streaming with OBS
 
-The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`obs/startscreens/TarmacView_beginscherm_2560x1440.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 13 of the manual.
+The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`obs/startscreens/TarmacView_beginscherm_2560x1440.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
 
 ## Support the project
 
