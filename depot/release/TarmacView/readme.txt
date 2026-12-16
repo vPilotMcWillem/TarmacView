@@ -54,7 +54,7 @@ The screenshots show the default maximum view angle of 15°. It is adjustable up
 
 All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
 
-WORKS WITH THE TARMAC SUITE
+WORKS WITH THE TARMACXP SUITE
 
 TarmacView works on its own, and together with the other Tarmac products. TarmacPilot steers the nose wheel and TarmacView turns your view with it, with nothing to set up. TarmacSync has no direct link with TarmacView. More in chapter 12 of the guide.
 

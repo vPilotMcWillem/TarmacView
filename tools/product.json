@@ -1,0 +1,39 @@
+{
+  "name": "TarmacView",
+  "key": "View",
+  "versions": {
+    "release": {"file": "Scripts/TarmacView/modules/tarmacview_core.lua", "regex": "local VERSION = \"([^\"]+)\""}
+  },
+  "tag": "v{plain}",
+  "release_files": ["Scripts"],
+  "manual": "Documentation/TarmacView_MANUAL.md",
+  "docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt", "install.html", "Documentation/infographic.html"],
+  "aircraft_docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt"],
+  "suite_docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt", "Documentation/infographic.html"],
+  "license_docs": ["README.md", "Scripts/TarmacView/readme.txt"],
+  "obs_docs": ["README.md", "Documentation/TarmacView_MANUAL.md"],
+  "must_show": [
+    {"file": "README.md", "text": "# TarmacView {plain}"},
+    {"file": "Scripts/TarmacView/readme.txt", "text": "TARMACVIEW {plain}", "head": 40},
+    {"file": "Scripts/TarmacView/changelog.txt", "text": "{plain} (", "head": 60},
+    {"file": "Scripts/TarmacView/skunkcrafts_updater_config.txt", "text": "version|{plain}"},
+    {"file": "Scripts/TarmacView/TarmacView_Guide.pdf", "text": "Version {plain}", "head": 200}
+  ],
+  "readme_txt": {"files": ["Scripts/TarmacView/readme.txt"]},
+  "pdfs": ["Scripts/TarmacView/TarmacView_Guide.pdf"],
+  "infographic": {"png": "docs/TarmacView_Infographic.png", "html": "Documentation/infographic.html", "size": [3360, 2320]},
+  "zip": {
+    "file": "TarmacView_XPlane.zip",
+    "prefix": "Resources/plugins/FlyWithLua/Scripts/",
+    "required": ["TarmacView.lua", "TarmacView/modules/tarmacview_core.lua", "TarmacView/readme.txt", "TarmacView/LICENSE", "TarmacView/TarmacView_Guide.pdf", "TarmacView/skunkcrafts_updater.cfg"],
+    "page": ["install.html"]
+  },
+  "depot": {"product": "Scripts/TarmacView", "dir": "depot/release/TarmacView", "module": "https://vpilotmcwillem.github.io/TarmacView/depot/release/TarmacView"},
+  "build": [
+    ["{py}", "tools/brand_icons.py", "{xp}"],
+    ["{py}", "tools/make_readmes.py"],
+    ["{py}", "tools/make_docs.py", "{xp}"],
+    ["{py}", "tools/make_depot.py", "Scripts/TarmacView", "depot/release/TarmacView"],
+    ["{py}", "tools/make_install_zip.py", "TarmacView_XPlane.zip"]
+  ]
+}
