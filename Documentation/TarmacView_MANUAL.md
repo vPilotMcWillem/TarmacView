@@ -205,7 +205,7 @@ The brand project **TarmacXP** has ready-made OBS material for TarmacView, so yo
 | What | Where in TarmacXP |
 |---|---|
 | Stream frame, middle transparent (1920 x 1080 and 3840 x 2160) | `obs/frames/TarmacView_stream_frame_1080p.png`, `obs/frames/TarmacView_stream_frame_4K.png` |
-| Start screen (2560 x 1440) | `obs/startscreens/TarmacView_beginscherm_2560x1440.png` |
+| Start screen (3840 x 2160) | `TarmacView/obs/TarmacView_start_screen.png` |
 | Starting soon, be right back, ending, offline, lower third, logo bug, webcam frame, stinger | `TarmacView/obs/` |
 | Animated overlay for a browser source | `obs/overlay.html?p=view` |
 

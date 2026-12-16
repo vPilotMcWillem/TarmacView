@@ -145,7 +145,7 @@ TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
 
 ## Streaming with OBS
 
-The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`obs/startscreens/TarmacView_beginscherm_2560x1440.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
+The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`TarmacView/obs/TarmacView_start_screen.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
 
 ## Support the project
 
