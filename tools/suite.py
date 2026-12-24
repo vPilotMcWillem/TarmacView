@@ -208,9 +208,10 @@ def check_facts(pr):
             fail("%s: does not mention '%s'" % (rel, s["license"]))
     if not [e for e in ERRORS if "compatibility" in e or "aircraft" in e or "suite name" in e or "not allowed" in e]:
         ok("compatibility text, aircraft, suite name and license are the same in %d files" % len(pr.p["docs"]))
-    obs = s["obs"]["start_screen"].format(name=pr.name)
-    if not os.path.isfile(os.path.join(XP, *obs.split("/"))):
-        fail("TarmacXP has no %s" % obs)
+    own = pr.p.get("obs_start_screen")       # the OBS files are in the repo itself (public), not in TarmacXP (private)
+    obs = own or s["obs"]["start_screen"].format(name=pr.name)
+    if not os.path.isfile(pr.path(obs) if own else os.path.join(XP, *obs.split("/"))):
+        fail("%s has no %s" % (pr.name if own else "TarmacXP", obs))
     for rel in pr.p.get("obs_docs", []):
         body = pr.text_of(rel)
         if obs not in body:
@@ -338,6 +339,9 @@ def check_zip(pr):
         else:
             ok("%s: %d files, all in %s, same bytes as the sources" % (spec["file"], len(have), pref))
     for html in spec.get("page", []):
+        if html.startswith("..") and not os.path.isfile(pr.path(html)):   # the website repo next to this one is not here
+            warn("%s: not found, not checked" % html)
+            continue
         if spec["file"] not in read(pr.path(html)):
             fail("%s does not point to %s" % (html, spec["file"]))
 

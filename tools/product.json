@@ -7,10 +7,11 @@
   "tag": "v{plain}",
   "release_files": ["Scripts"],
   "manual": "Documentation/TarmacView_MANUAL.md",
-  "docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt", "install.html", "Documentation/infographic.html"],
+  "docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt", "Documentation/infographic.html"],
   "aircraft_docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt"],
   "suite_docs": ["README.md", "Documentation/TarmacView_MANUAL.md", "Scripts/TarmacView/readme.txt", "Documentation/infographic.html"],
   "license_docs": ["README.md", "Scripts/TarmacView/readme.txt"],
+  "obs_start_screen": "Streaming/TarmacView_start_screen.png",
   "obs_docs": ["README.md", "Documentation/TarmacView_MANUAL.md"],
   "must_show": [
     {"file": "README.md", "text": "# TarmacView {plain}"},
@@ -26,7 +27,7 @@
     "file": "TarmacView_XPlane.zip",
     "prefix": "Resources/plugins/FlyWithLua/Scripts/",
     "required": ["TarmacView.lua", "TarmacView/modules/tarmacview_core.lua", "TarmacView/readme.txt", "TarmacView/LICENSE", "TarmacView/TarmacView_Guide.pdf", "TarmacView/skunkcrafts_updater.cfg"],
-    "page": ["install.html"]
+    "page": ["../TarmacXP-website/TarmacXP/install/index.html"]
   },
   "depot": {"product": "Scripts/TarmacView", "dir": "depot/release/TarmacView", "module": "https://vpilotmcwillem.github.io/TarmacView/depot/release/TarmacView"},
   "build": [

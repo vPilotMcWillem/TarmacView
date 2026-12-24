@@ -10,11 +10,9 @@ FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the
 
 ## Quick install (one-time)
 
-Open the **[TarmacXP install page](https://vpilotmcwillem.github.io/TarmacXP/install/)**, choose **TarmacView** and follow its four steps:
+Open the **[TarmacXP install page](https://vpilotmcwillem.github.io/TarmacXP/install/)**, choose **TarmacView** and follow its four steps. TarmacView needs **X-Plane 12** and **FlyWithLua NG**.
 
-1. **Get FlyWithLua NG:** the free X-Plane 12 plugin that runs TarmacView. Skip this step if you already have it. TarmacView needs **X-Plane 12** and **FlyWithLua NG**.
-2. **Install TarmacView:** choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into `Resources/plugins/FlyWithLua/Scripts`. An existing `TarmacView.ini` (your settings) is never overwritten. When you unpack the zip by hand, keep your own `TarmacView.ini` and `TarmacView_debug.log`.
-   *Manual alternative:* copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
+*Manual alternative:* copy the contents of this repository's `Scripts` folder into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`. When you update by hand, keep your own `TarmacView.ini` and `TarmacView_debug.log`.
 
 ```
 X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
@@ -31,11 +29,6 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     ├── readme.txt                   <- short readme
     └── TarmacView_Guide.pdf         <- the user guide (PDF)
 ```
-
-3. **Start X-Plane:** start X-Plane 12, or choose **Plugins → FlyWithLua → Reload all Lua script files**. TarmacView works at once: no setup, the most common aircraft, any controls.
-4. **Open the settings (optional):** **Plugins → FlyWithLua → FlyWithLua Macros → "TarmacView: settings"**. The defaults suit most people.
-
-Ready: taxi, and look into the turn.
 
 - The script sits in the main `Scripts` folder, so it also loads when FlyWithLua loads the root folder only (`EnableScriptSubfolders = 0`).
 - Keep the `TarmacView` folder: it holds the script, the settings and the log.
@@ -138,7 +131,7 @@ Please include:
 
 ## Documentation
 
-- [User guide (PDF)](Scripts/TarmacView/TarmacView_Guide.pdf): the same steps as the install page and the infographic.
+- [User guide (PDF)](Scripts/TarmacView/TarmacView_Guide.pdf): the same steps as the [TarmacXP install page](https://vpilotmcwillem.github.io/TarmacXP/install/) and the infographic.
 - The [infographic](docs/TarmacView_Infographic.png).
 
 ## License
@@ -147,7 +140,7 @@ TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
 
 ## Streaming with OBS
 
-The brand project [TarmacXP](https://vpilotmcwillem.github.io/TarmacXP/install/) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`TarmacView/obs/TarmacView_start_screen.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
+The [Streaming folder](https://github.com/vPilotMcWillem/TarmacView/tree/main/Streaming) has ready-made OBS material for TarmacView: a stream frame (`Streaming/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`Streaming/TarmacView_start_screen.png`), more scenes and the animated overlay `Streaming/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
 
 ## Support the project
 

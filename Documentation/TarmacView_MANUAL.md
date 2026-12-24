@@ -6,11 +6,11 @@ TarmacView is a FlyWithLua script for X-Plane 12. While you taxi, the cockpit vi
 
 - **X-Plane 12.** TarmacView does not work with X-Plane 11.
 - **FlyWithLua NG**, the free plugin that runs the script (step 1 below).
-- A browser with a folder picker (Chrome, Edge, Opera) for the install page, or any browser for the zip file.
+- A browser with a folder picker (Chrome, Edge, Opera) for the TarmacXP install page, or any browser for the zip file.
 
 ## 2. Install
 
-Steps 1 and 2 are on the **install page** ([install.html](https://vpilotmcwillem.github.io/TarmacView/install.html)). You do this once; it takes about two minutes.
+Steps 1 and 2 are on the **[TarmacXP install page](https://vpilotmcwillem.github.io/TarmacXP/install/)**: choose **TarmacView**. You do this once; it takes about two minutes.
 
 ### Step 1 · Get FlyWithLua NG
 
@@ -18,7 +18,7 @@ The free X-Plane 12 plugin that runs TarmacView. Already installed? Go to step 2
 
 ### Step 2 · Install TarmacView
 
-Close X-Plane. On the install page click **Choose X-Plane folder** and choose your **X-Plane 12** folder, the one with the X-Plane app in it. Your browser asks for permission.
+Close X-Plane. On the TarmacXP install page click **Choose X-Plane folder** at the top and choose your **X-Plane 12** folder, the one with the X-Plane app in it. Your browser asks for permission. Then click **Install TarmacView** in step 2.
 
 The page first checks:
 
@@ -28,7 +28,7 @@ The page first checks:
 
 Only if all three are right, it writes TarmacView's own files into `Resources/plugins/FlyWithLua/Scripts`. If something is wrong, it tells you what and **writes nothing**. An existing `TarmacView.ini` (your settings) and `TarmacView_debug.log` are never overwritten.
 
-**Other browsers (Firefox, Safari):** they have no folder picker. Download the zip from the install page, unpack it in your X-Plane 12 folder and let it merge with the folders there. Updating by hand? Keep your own `TarmacView.ini` and `TarmacView_debug.log`. Every file lands in `Resources/plugins/FlyWithLua/Scripts`. When you update by hand, keep your own `TarmacView.ini`.
+**Other browsers (Firefox, Safari):** they have no folder picker. Download the zip from the TarmacXP install page, unpack it in your X-Plane 12 folder and let it merge with the folders there. Updating by hand? Keep your own `TarmacView.ini` and `TarmacView_debug.log`. Every file lands in `Resources/plugins/FlyWithLua/Scripts`. When you update by hand, keep your own `TarmacView.ini`.
 
 **Manual alternative:** copy the contents of the `Scripts` folder of this project into `X-Plane 12/Resources/plugins/FlyWithLua/Scripts/`:
 
@@ -48,7 +48,7 @@ X-Plane 12/Resources/plugins/FlyWithLua/Scripts/
     └── TarmacView_Guide.pdf         <- the user guide (PDF)
 ```
 
-#### What the install page can tell you
+#### What the TarmacXP install page can tell you
 
 | Message | What to do |
 |---|---|
@@ -63,7 +63,7 @@ All messages except the last one end with “Nothing has been changed”. In eve
 
 ## 3. Quick start
 
-Steps 3 and 4 of the install page.
+Steps 3 and 4 of the TarmacXP install page.
 
 ### Start X-Plane
 
@@ -143,7 +143,7 @@ TarmacView is kept up to date by [SkunkCrafts Updater](https://updater.skunkcraf
 | The view does not turn in VR | VR is off by default (`use_vr`). In VR you turn your own head. |
 | The view stops for a moment | Mouse look, TrackIR, OpenTrack, Tobii or a view switch moves the head. TarmacView backs off (`yield_s`) and then turns again from that position. |
 | The window shows no pictures | Your FlyWithLua cannot show pictures. The window works the same without them. |
-| The install page writes nothing | Read its message: see the table in chapter 2. Use the zip file if your browser has no folder picker. |
+| The TarmacXP install page writes nothing | Read its message: see the table in chapter 2. Use the zip file if your browser has no folder picker. |
 
 ### Debug log
 
@@ -200,13 +200,13 @@ TarmacView is free. If you like it and want to support its development, you can 
 
 ## 14. Streaming with OBS
 
-The brand project **TarmacXP** has ready-made OBS material for TarmacView, so your stream looks like your guide. TarmacView itself shows nothing in OBS: it only turns your cockpit view.
+The [Streaming folder](https://github.com/vPilotMcWillem/TarmacView/tree/main/Streaming) of TarmacView has ready-made OBS material for TarmacView, so your stream looks like your guide. TarmacView itself shows nothing in OBS: it only turns your cockpit view.
 
-| What | Where in TarmacXP |
+| What | File |
 |---|---|
-| Stream frame, middle transparent (1920 x 1080 and 3840 x 2160) | `obs/frames/TarmacView_stream_frame_1080p.png`, `obs/frames/TarmacView_stream_frame_4K.png` |
-| Start screen (3840 x 2160) | `TarmacView/obs/TarmacView_start_screen.png` |
-| Starting soon, be right back, ending, offline, lower third, logo bug, webcam frame, stinger | `TarmacView/obs/` |
-| Animated overlay for a browser source | `obs/overlay.html?p=view` |
+| Stream frame, middle transparent (1920 x 1080 and 3840 x 2160) | `Streaming/TarmacView_stream_frame_1080p.png`, `Streaming/TarmacView_stream_frame_4K.png` |
+| Start screen (3840 x 2160) | `Streaming/TarmacView_start_screen.png` |
+| Starting soon, be right back, ending, offline, lower third, logo bug, webcam frame, stinger | `Streaming/` |
+| Animated overlay for a browser source | `Streaming/overlay.html?p=view` |
 
-In OBS: **Sources → + → Image**, choose the file and put it above your game capture. Everything is in the [TarmacXP repository](https://github.com/vPilotMcWillem/TarmacXP), also as one download: `download/TarmacView.zip`.
+In OBS: **Sources → + → Image**, choose the file and put it above your game capture. Everything is in the [Streaming folder](https://github.com/vPilotMcWillem/TarmacView/tree/main/Streaming).
