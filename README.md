@@ -2,13 +2,15 @@
 
 # TarmacView 2.3
 
+[![Install TarmacView](docs/install_button.svg)](https://vpilotmcwillem.github.io/TarmacXP/install/)
+
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with the most common aircraft, for example the Zibo Boeing 737-800, the ToLiss Airbus aircraft, the FlightFactor and Aerobask aircraft and the Laminar Research default aircraft, and with any joystick, yaw or tiller setup.
 
 ![TarmacView infographic](docs/TarmacView_Infographic.png)
 
 ## Quick install (one-time)
 
-Open the **[install page](https://vpilotmcwillem.github.io/TarmacView/suite.html?p=view)** and follow its four steps:
+Open the **[TarmacXP install page](https://vpilotmcwillem.github.io/TarmacXP/install/)**, choose **TarmacView** and follow its four steps:
 
 1. **Get FlyWithLua NG:** the free X-Plane 12 plugin that runs TarmacView. Skip this step if you already have it. TarmacView needs **X-Plane 12** and **FlyWithLua NG**.
 2. **Install TarmacView:** choose your X-Plane 12 folder (Chrome, Edge, Opera) or unpack the zip there (every browser). The page checks that it is X-Plane 12 with FlyWithLua NG first; if not, it says so and writes nothing. Everything goes into `Resources/plugins/FlyWithLua/Scripts`. An existing `TarmacView.ini` (your settings) is never overwritten. When you unpack the zip by hand, keep your own `TarmacView.ini` and `TarmacView_debug.log`.
@@ -145,7 +147,7 @@ TarmacView is licensed under the [Mozilla Public License, version 2.0](LICENSE).
 
 ## Streaming with OBS
 
-The brand project [TarmacXP](https://github.com/vPilotMcWillem/TarmacXP) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`TarmacView/obs/TarmacView_start_screen.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
+The brand project [TarmacXP](https://vpilotmcwillem.github.io/TarmacXP/install/) has ready-made OBS material for TarmacView: a stream frame (`obs/frames/TarmacView_stream_frame_1080p.png` and `_4K.png`), a start screen (`TarmacView/obs/TarmacView_start_screen.png`), the scenes in `TarmacView/obs/` and the animated overlay `obs/overlay.html?p=view`. In OBS: **Sources → + → Image**. More in chapter 14 of the guide.
 
 ## Support the project
 
