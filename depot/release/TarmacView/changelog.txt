@@ -1,5 +1,13 @@
 TarmacView changelog
 
+2.4 (2026-12-25)
+- The view always stays straight ahead on a runway: during line-up, on the takeoff and landing roll and when you cross a runway, also at low speed. Until now only the ground speed (35 kt) decided.
+- The view never turns in the air, at any height.
+- Two seconds after you leave the runway the view turns again (setting "Return delay").
+- TarmacView reads where the runways are from X-Plane's own airport data. At an airport without that data only the ground speed decides, as before.
+- The settings "Only on the ground" and "Angle on the runway" are gone: this is now always so. Your other settings stay as they are.
+- The settings window shows the version, the copyright and the licence at the bottom, in small letters
+
 2.3 (2026-12-15)
 - The settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons next to every group (only when your FlyWithLua can show pictures; otherwise the window is the same without them).
 - New install page (choose your X-Plane 12 folder, or a zip): it checks for X-Plane 12 and FlyWithLua NG and never overwrites your TarmacView.ini.

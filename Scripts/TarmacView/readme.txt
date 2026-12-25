@@ -1,4 +1,4 @@
-TARMACVIEW 2.3
+TARMACVIEW 2.4
 
 FlyWithLua script for X-Plane 12: while taxiing, the cockpit view turns with the turn, so you look into the turn. It needs no extra configuration and works with the most common aircraft, for example the Zibo Boeing 737-800, the ToLiss Airbus aircraft, the FlightFactor and Aerobask aircraft and the Laminar Research default aircraft, and with any joystick, yaw or tiller setup.
 
@@ -40,12 +40,13 @@ The screenshots show the default maximum view angle of 15°. It is adjustable up
   - VR: off by default (use_vr). In VR you simply turn your own head to look into the turn, and an artificial view turn makes many people motion sick. If you still want it, switch on Also in VR: the turn is applied to the base view and your headset look is added on top. Start with a small max angle and a higher follow speed value.
     VR has not been tested yet. If you try it, feedback is very welcome: please open an issue with your headset, whether the view turns, and the mode lines from TarmacView_debug.log.
   - Mouse look, TrackIR, OpenTrack, Tobii or switching views: as soon as something else moves the head, TarmacView backs off briefly. It then turns again from that new position.
-- Runway: above the configured ground speed (default 35 kt, takeoff and landing roll), the view stays straight ahead. Afterwards the script waits a moment before the full angle returns. If a plugin publishes actaxi/on_runway, the script uses that as well.
-- Only on the ground: on by default.
+- On the runway: the view stays straight ahead, at any speed: during line-up, on the takeoff and landing roll, and when you cross a runway. TarmacView reads where the runways are from X-Plane's own airport data. At an airport without that data, often a small field, it goes by ground speed only: above 35 kt the view stays straight ahead (runway_kt).
+- In the air: the view never turns, at any height.
+- Back to taxiing: two seconds after you leave the runway the view turns again (back_delay_s).
 
 ### Performance
 
-All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.5 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
+All datarefs are looked up once and cached. Tiller axes, steering gears and the maximum steering angle are refreshed every 2 s instead of every frame. The runway check runs every 0.25 s and optional plugins are looked for every 5 s. Per frame only a few dataref reads and one write remain.
 
 WORKS WITH THE TARMACXP SUITE
 
@@ -63,10 +64,8 @@ You can also bind a key or button to the command FlyWithLua/TarmacView/toggle_se
   smooth_sec  -  0.35  -  Follow speed in seconds; higher = slower and softer
   deadzone  -  0.04  -  Ignore small deflections
   invert  -  false  -  Reverse turn direction
-  only_on_ground  -  true  -  Only on the ground
-  runway_kt  -  35  -  Above this ground speed runway_deg applies
-  runway_deg  -  0  -  View angle on the runway
-  back_delay_s  -  2  -  Seconds after the runway before the full angle returns
+  runway_kt  -  35  -  Above this ground speed the view stays straight ahead, also away from a runway
+  back_delay_s  -  2  -  Seconds after the runway or the landing before the view turns again
   use_yaw  -  true  -  Source: yaw axis
   use_tiller  -  true  -  Source: tiller axis
   use_wheel  -  true  -  Source: nosewheel angle
@@ -90,7 +89,7 @@ TROUBLESHOOTING AND DEBUG LOG
 The view does not turn, or something else is wrong? See chapter 7 of the user guide (TarmacView_Guide.pdf in the TarmacView folder).
 
 With Debug log on, the script writes TarmacView_debug.log:
-- every second a line with mode, yaw, tiller and wheel values, ground speed, ground and runway state, and the applied angle;
+- every second a line with mode, yaw, tiller and wheel values, ground speed, whether you are on the ground, why the view stays straight (the runway, in the air, speed), and the applied angle;
 - mode changes (standard view, VR, X-Camera, yield, other view);
 - the number of tiller axes and steering gears found;
 - errors.
@@ -110,6 +109,7 @@ Please include:
 
 WHAT CHANGED
 
+- 2.4: the view now always stays straight ahead on a runway, also at low speed and during line-up, and never turns in the air. The settings "Only on the ground" and "Angle on the runway" are gone: this is now always so. The settings window shows the version and the license at the bottom.
 - 2.3: the settings window in the Tarmac house style: brand colours, tidy alignment and the TarmacView icons (when your FlyWithLua can show pictures). New install page, infographic and manual. The way TarmacView works and all defaults are unchanged.
 - 2.2: new automatic source: the actual turn rate of the aircraft, so the view also follows differential braking, tugs and taxi plugins (use_turn, turn_full_dps). VR is now off by default (use_vr).
 - 2.1: SkunkCrafts Updater support; the script moved to TarmacView/modules/, Scripts/TarmacView.lua is now a small loader; the standard view is only written while turning, so normal camera movement stays untouched.

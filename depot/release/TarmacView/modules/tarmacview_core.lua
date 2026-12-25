@@ -7,7 +7,7 @@
 -- Settings: menu Plugins > FlyWithLua > FlyWithLua Macros > "TarmacView: settings"
 -- Loaded by Scripts/TarmacView.lua. This file: Scripts/TarmacView/modules/tarmacview_core.lua
 -- (kept up to date by SkunkCrafts Updater). Files in Scripts/TarmacView/: TarmacView.ini, TarmacView_debug.log, icons/ (pictures for the settings window), README.md
-local VERSION = "2.3"
+local VERSION = "2.4"
 
 -- ---------------------------------------------------------------------------
 -- Folder and files
@@ -29,9 +29,7 @@ local DEFAULTS = {
     smooth_sec     = 0.35,   -- how smoothly the view follows (higher = slower)
     deadzone       = 0.04,   -- ignore noise (0..1)
     runway_kt      = 35,     -- above this ground speed: view straight (takeoff/landing roll)
-    runway_deg     = 0,      -- view angle on the runway
-    back_delay_s   = 2,      -- after the runway: seconds before full angle returns
-    only_on_ground = true,   -- only on the ground
+    back_delay_s   = 2,      -- after the runway or landing: seconds before the view turns again
     invert         = false,  -- reverse turn direction
     use_yaw        = true,   -- source: yaw axis (pedals, twist stick)
     use_tiller     = true,   -- source: axis/axes assigned as tiller
@@ -129,6 +127,8 @@ local dr_viewtype = dataref_table("sim/graphics/view/view_type")
 local dr_external = dataref_table("sim/graphics/view/view_is_external")
 local dr_vr       = dataref_table("sim/graphics/VR/enabled")
 local dr_time     = dataref_table("sim/time/total_running_time_sec")
+local ref_lat     = XPLMFindDataRef("sim/flightmodel/position/latitude")
+local ref_lon     = XPLMFindDataRef("sim/flightmodel/position/longitude")
 
 -- ---------------------------------------------------------------------------
 -- Cache: tiller axes, steering gears, max steering angle (refreshed every 2 s,
@@ -172,6 +172,114 @@ local function find_optional(now)
 end
 
 -- ---------------------------------------------------------------------------
+-- Runways: X-Plane's own procedure files (CIFP) hold both ends of every runway.
+-- On the ground the airports around the aircraft are looked up, one step per frame.
+-- An airport without such a file: only the ground speed tells (runway_kt).
+-- ---------------------------------------------------------------------------
+local NAV_AIRPORT = 1
+local HALF_WIDTH_M = 30      -- this close to the centre line = on the runway
+local BEYOND_END_M = 30      -- and this far past the end
+local M_PER_DEG = 111195
+local CIFP_DIRS = { "Custom Data/CIFP/", "Resources/default data/CIFP/" }
+local SYS = SYSTEM_DIRECTORY or ""
+if SYS ~= "" and not SYS:match("[/\\]$") then SYS = SYS .. "/" end
+
+-- the nearest airport can be a heliport: also look from points around the aircraft
+local PROBES = { { 0, 0 } }
+for _, m in ipairs({ 2500, 5000 }) do
+    for a = 0, 315, 45 do
+        PROBES[#PROBES + 1] = { m * math.cos(math.rad(a)), m * math.sin(math.rad(a)) }
+    end
+end
+
+local airports = {}          -- [id] = its runways (kept, so a file is read once)
+local runways = {}           -- the runways around the aircraft
+local probe = #PROBES + 1    -- next probe; past the last one = done
+local around, seen = {}, {}
+local scan_lat, scan_lon
+
+local function dms(sign, d, m, s)
+    local v = tonumber(d) + tonumber(m) / 60 + tonumber(s) / 360000
+    return (sign == "S" or sign == "W") and -v or v
+end
+
+local function read_runways(id)
+    if airports[id] then return airports[id] end
+    local list, ends = {}, {}
+    airports[id] = list
+    local fh
+    if id:match("^%w+$") then
+        for _, dir in ipairs(CIFP_DIRS) do
+            fh = fh or io.open(SYS .. dir .. id .. ".dat", "r")
+        end
+    end
+    if not fh then return list end
+    for line in fh:lines() do
+        -- RWY:RW06 ,...;N52172078,E004441401,0801;  (last: feet from the runway end to the threshold)
+        local num, side, ns, d1, m1, s1, ew, d2, m2, s2, disp = line:match(
+            "^RWY:RW(%d%d)(%a?)[^;]*;([NS])(%d%d)(%d%d)(%d%d%d%d),([EW])(%d%d%d)(%d%d)(%d%d%d%d),(%d*)")
+        if num then
+            ends[num .. side] = { num = tonumber(num), side = side, lat = dms(ns, d1, m1, s1),
+                lon = dms(ew, d2, m2, s2), disp = (tonumber(disp) or 0) * 0.3048 }
+        end
+    end
+    fh:close()
+    local other = { L = "R", R = "L" }
+    for _, a in pairs(ends) do
+        local b = a.num <= 18 and ends[string.format("%02d", a.num + 18) .. (other[a.side] or a.side)]
+        if b then list[#list + 1] = { a = a, b = b, name = id .. " " .. string.format("%02d", a.num) .. a.side } end
+    end
+    return list
+end
+
+local function scan_airports()
+    local lat, lon = XPLMGetDatad(ref_lat), XPLMGetDatad(ref_lon)
+    if probe > #PROBES then
+        if scan_lat then
+            local dy = (lat - scan_lat) * M_PER_DEG
+            local dx = (lon - scan_lon) * M_PER_DEG * math.cos(math.rad(lat))
+            if dx * dx + dy * dy < 1000 * 1000 then return end
+        end
+        scan_lat, scan_lon, probe, around, seen = lat, lon, 1, {}, {}
+    end
+    local p = PROBES[probe]
+    probe = probe + 1
+    local ref = XPLMFindNavAid(nil, nil, scan_lat + p[1] / M_PER_DEG,
+        scan_lon + p[2] / (M_PER_DEG * math.max(0.01, math.cos(math.rad(scan_lat)))), nil, NAV_AIRPORT)
+    if ref and ref >= 0 then
+        local _, _, _, _, _, _, id = XPLMGetNavAidInfo(ref)
+        if id and id ~= "" and not seen[id] then
+            seen[id] = true
+            for _, r in ipairs(read_runways(id)) do around[#around + 1] = r end
+        end
+    end
+    if probe > #PROBES then
+        runways = around
+        log(string.format("runways around the aircraft: %d", #runways))
+    end
+end
+
+-- name of the runway under the aircraft, or nil
+local function runway_here()
+    local lat, lon = XPLMGetDatad(ref_lat), XPLMGetDatad(ref_lon)
+    local kx = M_PER_DEG * math.cos(math.rad(lat))
+    for _, r in ipairs(runways) do
+        local ax, ay = (r.a.lon - lon) * kx, (r.a.lat - lat) * M_PER_DEG
+        local dx, dy = (r.b.lon - r.a.lon) * kx, (r.b.lat - r.a.lat) * M_PER_DEG
+        local len = math.sqrt(dx * dx + dy * dy)
+        if len > 1 then
+            local along = -(ax * dx + ay * dy) / len
+            local aside = math.abs(ax * dy - ay * dx) / len
+            if aside < HALF_WIDTH_M and along > -(r.a.disp + BEYOND_END_M)
+               and along < len + r.b.disp + BEYOND_END_M then
+                return r.name
+            end
+        end
+    end
+    return nil
+end
+
+-- ---------------------------------------------------------------------------
 -- Steering input
 -- ---------------------------------------------------------------------------
 local function pick(a, b) if math.abs(b) > math.abs(a) then return b end return a end
@@ -209,27 +317,38 @@ end
 -- Target angle
 -- ---------------------------------------------------------------------------
 local current = 0
-local rwy_hold_until = 0
-local on_runway = 0
+local hold_until = 0
+local on_runway = nil        -- name of the runway, or nil
 local next_rwy = 0
-local dbg_rwy = false
+local straight = nil         -- why the view stays straight: "air", the runway, "speed", "wait" or nil
+
+-- The view only turns while taxiing: never in the air and never on a runway.
+local function keep_straight(now)
+    local why = nil
+    if dr_ground[0] ~= 1 then
+        why, on_runway, next_rwy = "air", nil, 0
+    else
+        scan_airports()
+        if now >= next_rwy then
+            next_rwy = now + 0.25
+            on_runway = runway_here() or (rwy_ref and XPLMGetDatai(rwy_ref) == 1 and "runway") or nil
+        end
+        why = on_runway or (dr_gs[0] * MS_TO_KT > cfg.runway_kt and "speed") or nil
+    end
+    if why then hold_until = now + cfg.back_delay_s
+    elseif now < hold_until then why = "wait" end
+    if why ~= straight then log("straight: " .. tostring(straight) .. " -> " .. tostring(why)) end
+    straight = why
+    return why ~= nil
+end
 
 local function compute_target(now)
     rescan(now)
-    if now >= next_rwy then
-        next_rwy = now + 0.5
-        on_runway = rwy_ref and XPLMGetDatai(rwy_ref) or 0
-    end
-    if on_runway == 1 or dr_gs[0] * MS_TO_KT > cfg.runway_kt then
-        rwy_hold_until = now + cfg.back_delay_s
-    end
-    dbg_rwy = now < rwy_hold_until
-    local max_deg = dbg_rwy and cfg.runway_deg or cfg.max_deg
-    if cfg.only_on_ground and dr_ground[0] ~= 1 then return 0 end
+    if keep_straight(now) then return 0 end
     local r = steer_input()
     if math.abs(r) <= cfg.deadzone then return 0 end
     local s = (r > 0) and 1 or -1
-    local target = s * (math.abs(r) ^ cfg.curve) * max_deg
+    local target = s * (math.abs(r) ^ cfg.curve) * cfg.max_deg
     if cfg.invert then target = -target end
     return target
 end
@@ -310,9 +429,9 @@ local function frame_inner()
 
     if cfg.debug and now >= next_dbg then
         next_dbg = now + 1
-        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d rwy=%s angle=%+.1f",
+        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d straight=%s angle=%+.1f",
             mode, dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
-            tostring(dbg_rwy), current))
+            tostring(straight or "no"), current))
     end
 end
 
@@ -437,6 +556,28 @@ local function check(label, key)
     end
 end
 
+-- The foot of the window: small grey lines in the middle, the same as in TarmacSync and TarmacPilot.
+local FOOTER = {
+    "TarmacView v" .. VERSION .. "   (c) 2026 vPilotMcWillem, creator of TarmacXP",
+    "Open-source software under the Mozilla Public License 2.0 (MPL 2.0)",
+}
+local FOOT_SIZE = 0.8
+local function footer()
+    imgui.Spacing()
+    imgui.Separator()
+    local grey = push_color("Text", "grey")
+    local small = pcall(imgui.SetWindowFontScale, FOOT_SIZE)
+    for _, line in ipairs(FOOTER) do
+        pcall(function()
+            local wide = imgui.CalcTextSize(line)
+            imgui.SetCursorPosX(math.max(8, (imgui.GetWindowWidth() - wide) / 2))
+        end)
+        imgui.TextUnformatted(line)
+    end
+    if small then imgui.SetWindowFontScale(1.0) end
+    if grey then imgui.PopStyleColor(1) end
+end
+
 local function build_inner()
     icon("app")
     imgui.TextUnformatted("TarmacView " .. VERSION)
@@ -454,12 +595,10 @@ local function build_inner()
     slider("Follow speed (s, higher = slower)", "smooth_sec", 0, 2, "%.2f")
     slider("Deadzone", "deadzone", 0, 0.3, "%.2f")
     check("Invert direction", "invert")
-    check("Only on the ground", "only_on_ground")
     imgui.Separator()
 
     heading("runway", "Runway")
     slider("Speed for straight view (kt)", "runway_kt", 10, 100, "%.0f")
-    slider("Angle on the runway (deg)", "runway_deg", 0, 45, "%.0f")
     slider("Return delay (s)", "back_delay_s", 0, 10, "%.1f")
     imgui.Separator()
 
@@ -503,6 +642,7 @@ local function build_inner()
             imgui.PopStyleColor(1)
         end
     end
+    footer()
 end
 
 local build_error = nil
@@ -532,7 +672,7 @@ end
 function tarmacview_show()
     if wnd then return end
     load_icons()
-    wnd = float_wnd_create(490, 770, 1, true)
+    wnd = float_wnd_create(490, 815, 1, true)
     float_wnd_set_title(wnd, "TarmacView " .. VERSION)
     float_wnd_set_imgui_builder(wnd, "tarmacview_build")
     float_wnd_set_onclose(wnd, "tarmacview_onclose")

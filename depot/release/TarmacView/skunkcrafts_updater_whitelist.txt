@@ -1,13 +1,13 @@
 LICENSE|2307409528
 TarmacView.ini|-1
-TarmacView_Guide.pdf|1215152907
+TarmacView_Guide.pdf|1590856275
 TarmacView_debug.log|-1
-changelog.txt|3684158406
-readme.txt|3529447463
+changelog.txt|2634967741
+readme.txt|3926833409
 icons/TarmacView_icon_64.png|3069786650
 icons/view_any_aircraft_64.png|3374443372
 icons/view_any_controls_64.png|3657647555
 icons/view_head_tracking_64.png|1462058294
 icons/view_look_into_turn_64.png|1834469754
 icons/view_straight_on_runway_64.png|3562357602
-modules/tarmacview_core.lua|1824788533
+modules/tarmacview_core.lua|2087892066
