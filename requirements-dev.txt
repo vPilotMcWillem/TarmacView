@@ -1,0 +1,3 @@
+# Only for the tests; TarmacView itself needs nothing but FlyWithLua.
+lupa==2.9
+pytest==9.2.0
