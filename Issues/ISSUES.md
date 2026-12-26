@@ -1,0 +1,22 @@
+# Issues TarmacView
+
+Alles wat niet aan de spec voldoet of nog beslist moet worden, staat hier. Eén bestand per issue.
+
+**Een issue is een melding, geen toestemming.** Er verandert pas iets na akkoord van de eigenaar op het plan.
+
+| Status | Betekent |
+|---|---|
+| nieuw | Gemeld, nog niet uitgezocht |
+| plan klaar | Oorzaak aangetoond, plan wacht op akkoord |
+| akkoord | De eigenaar heeft ja gezegd, wordt gemaakt |
+| opgelost | Voldoet aan de spec en is getest |
+
+## Overzicht
+
+| Issue | Segment | Kort | Status |
+|---|---|---|---|
+| [V-001](V-001_beeld_blijft_scheef_na_uitzetten.md) | Kijk in de bocht | Beeld blijft scheef als je TarmacView in een bocht uitzet | plan klaar |
+| [V-002](V-002_rondkijken_xcamera_en_vr.md) | Camera en rondkijken | Rondkijken, X-Camera en VR doen niet wat de spec zegt | plan klaar |
+| [V-003](V-003_actaxi_op_de_baan.md) | Recht op de baan | Nog te beslissen: ACTaxi-melding "op de baan" | plan klaar |
+| [V-004](V-004_instellingenbestand.md) | Instellingen | Instellingenbestand: onmogelijke getallen en twee ontbrekende regels | plan klaar |
+| [V-005](V-005_logbestand_onvolledig.md) | Logbestand | Logbestand bewaart niet de hele sessie | plan klaar |
