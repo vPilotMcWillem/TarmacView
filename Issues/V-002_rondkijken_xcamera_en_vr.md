@@ -1,7 +1,7 @@
 # V-002 Rondkijken, X-Camera en VR doen niet wat de spec zegt
 
 - Segment: TarmacView / Camera en rondkijken
-- **Status:** plan klaar
+- **Status:** reparatie ligt klaar, niet geinstalleerd; wacht op ja
 - **Gevonden door:** de automatische test, 26-12-2026
 
 **Wat er gebeurt:**

@@ -1,7 +1,7 @@
 # V-005 Logbestand bewaart niet de hele sessie
 
 - Segment: TarmacView / Logbestand
-- **Status:** plan klaar
+- **Status:** reparatie ligt klaar, niet geinstalleerd; wacht op ja
 - **Gevonden door:** de automatische test, 26-12-2026
 
 **Wat er gebeurt:**

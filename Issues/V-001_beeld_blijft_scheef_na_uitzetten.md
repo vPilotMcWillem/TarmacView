@@ -2,7 +2,7 @@
 
 - **Product en segment:** TarmacView, kijk in de bocht
 - Segment: TarmacView / Camera en rondkijken
-- **Status:** plan klaar
+- **Status:** reparatie ligt klaar, niet geinstalleerd; wacht op ja
 - **Gevonden door:** de automatische test, 26-12-2026
 
 **Wat er gebeurt:** zet je TarmacView uit terwijl je een bocht maakt, dan blijft het gewone cockpitbeeld gedraaid staan, tot 15 graden (of je eigen grootste hoek). Uitvinken van "Standard 3D cockpit view" in een bocht doet hetzelfde.
