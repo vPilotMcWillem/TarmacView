@@ -4,6 +4,10 @@
 
 Onderdelen: kijk_in_de_bocht, stuurbronnen
 
+Uiterlijk (kleuren, lijnen, letters): volgens `TarmacXP/brand/BRAND.md`.
+
+Tekenen: alles wat dit onderdeel in X-Plane op het scherm zet, is getekend met OpenGL en ziet er op Mac en Windows hetzelfde uit. Nooit kale tekst of een kader van X-Plane zelf.
+
 ## Verhalen
 
 - P1: Als vlieger wil ik dat mijn beeld met de bocht meedraait, zodat ik zie waar ik heen rij.
