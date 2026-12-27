@@ -20,3 +20,4 @@ Alles wat niet aan de spec voldoet of nog beslist moet worden, staat hier. Eén 
 | [V-003](V-003_actaxi_op_de_baan.md) | Recht op de baan | Nog te beslissen: ACTaxi-melding "op de baan" | plan klaar |
 | [V-004](V-004_instellingenbestand.md) | Instellingen | Instellingenbestand: onmogelijke getallen en twee ontbrekende regels | plan klaar |
 | [V-005](V-005_logbestand_onvolledig.md) | Logbestand | Logbestand bewaart niet de hele sessie | plan klaar |
+| [V-006](V-006_beeld_blijft_links_en_schokt.md) | Camera en rondkijken | Beeld blijft na een bocht links staan en beweegt schokkerig (melding) | nieuw |
