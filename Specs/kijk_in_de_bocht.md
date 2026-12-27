@@ -19,42 +19,42 @@ Tekenen: alles wat dit onderdeel in X-Plane op het scherm zet, is getekend met O
 ### 1. Een bocht maken (P1)
 - Situatie: je taxiet in het cockpitbeeld.
 - Actie: je stuurt links of rechts.
-- Resultaat: het beeld draait dezelfde kant op; bij volle uitslag standaard 15 graden.
-- Eisen: E1, E2
+- Resultaat: het beeld draait vloeiend dezelfde kant op; bij volle uitslag 15 graden; 4% uitslag of minder doet niets.
+- Eisen: E1, E2, E5
 - Status: voorlopig
-- Bron: handleiding §3 en §4 (versie 2.4)
+- Bron: product en code, versie 2.4, nagekeken 27-12-2026
 - Controles: V-BOCHT-01, V-BOCHT-03, V-BOCHT-05, V-BOCHT-07, V-STUUR-02
-- Nagekeken: #1a7408
+- Nagekeken:
 
 ### 2. Meer of minder meedraaien (P1)
 - Situatie: je wilt verder of minder ver meekijken.
 - Actie: je stelt de grootste hoek in.
-- Resultaat: het beeld draait tot die hoek, tot hoogstens 35 graden.
+- Resultaat: het beeld draait bij volle uitslag tot die hoek, in te stellen van 0 tot 35 graden.
 - Eisen: E2
 - Status: voorlopig
-- Bron: handleiding §4 en §5 (versie 2.4)
+- Bron: product en code, versie 2.4, nagekeken 27-12-2026
 - Controles: V-BOCHT-02
-- Nagekeken: #a6cf3f
+- Nagekeken:
 
 ### 3. Sturen op jouw manier (P2)
 - Situatie: je stuurt met pedalen, draaistick, tiller, neuswiel, remmen of een truck.
 - Actie: het toestel maakt een bocht.
 - Resultaat: het beeld draait mee; de grootste uitslag telt.
-- Eisen: E3
+- Eisen: E3, E6
 - Status: voorlopig
-- Bron: handleiding §4, Steering input (versie 2.4)
+- Bron: product en code, versie 2.4, nagekeken 27-12-2026
 - Controles: V-STUUR-01, V-STUUR-05, V-STUUR-06, V-STUUR-09, V-STUUR-11
 - Nagekeken: #1c6b3a
 
 ### 4. Weer rechtuit (P3)
 - Situatie: je hebt een bocht gemaakt.
 - Actie: je stuurt weer recht.
-- Resultaat: het beeld staat weer zoals jij het had.
+- Resultaat: het beeld loopt vloeiend terug tot het weer staat zoals jij het had.
 - Eisen: E4
 - Status: voorlopig
-- Bron: handleiding §4, Camera (versie 2.4)
+- Bron: product en code, versie 2.4, nagekeken 27-12-2026
 - Controles: V-BOCHT-09
-- Nagekeken: #66236b
+- Nagekeken:
 
 ### 5. Uitzetten in een bocht (P3)
 - Situatie: je beeld staat gedraaid.
@@ -72,6 +72,22 @@ Tekenen: alles wat dit onderdeel in X-Plane op het scherm zet, is getekend met O
 - E2: Standaard 15 graden bij volle uitslag, instelbaar tot 35.
 - E3: Elke manier van sturen telt.
 - E4: TarmacView voegt alleen zijn eigen draai toe en haalt die er weer af.
+- E5: Volgtijd 0,35 s (0 = direct, hoger = trager); curve 1 is recht evenredig, hoger is rustiger rond het midden; 'Invert direction' draait de kant om; na een hapering springt het beeld niet.
+- E6: Richtingsroer, tiller ('Nosewheel Tiller', omgekeerde as telt omgekeerd), neuswielhoek (bij een stuurhoek van meer dan 1 graad) en draaisnelheid (12 graden/s is vol). Draait het neuswiel, dan bepaalt dat de kant van de tiller. Een andere as of ander toestel telt binnen 2 s.
+
+## Uiterlijk
+
+- Niets getekend: je ziet alleen het beeld draaien.
+- De instellingen staan in het venster onder Turning en Sources (zie Instellingen).
+
+## Techniek
+
+- Draagt: `Scripts/TarmacView/modules/tarmacview_core.lua` (`rescan`, `steer_input`, `compute_target`, `smooth`, `frame_inner`).
+- Elk beeld (`do_every_frame`); tiller-assen en stuurwielen elke 2 s opnieuw.
+- Leest o.a. `yoke_heading_ratio`, `joystick_axis_assignments`, `_values`, `_reverse`, `tire_steer_actual_deg`, `acf_gear_steers`, `acf_nw_steerdeg1`, `flightmodel/position/R`, `total_running_time_sec`.
+- Draaihoek = uitslag (na dode zone, tot de macht curve) x grootste hoek, daarna vloeiend; schrijft `pilots_head_psi` (alleen eigen draai erbij of eraf) of de X-Camera-offset.
+- Een fout in de vluchtlus wordt opgevangen en 1 keer gemeld.
+- Mac en Windows: geen aparte code.
 
 ## Klaar als
 
