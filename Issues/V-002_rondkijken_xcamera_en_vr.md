@@ -23,3 +23,5 @@
 - **Blijft gelijk:** meekijken in beide camera's, de wachttijd van 1 seconde.
 - **Risico:** (1) beweegt head tracking voortdurend, dan blijft TarmacView wachten en draait het niet mee (dat gebeurt nu ook al zodra het gedraaid heeft). (3) wie X-Camera in VR gebruikt, moet "Also in VR" aanzetten.
 - **Test:** de drie tests hierboven slagen; daarna in X-Plane met muis, head tracking en X-Camera.
+
+**Open werk:** `V-002.patch`, na `V-001.patch`. Gebouwd, niet geinstalleerd, wacht op ja van de eigenaar.

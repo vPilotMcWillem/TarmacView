@@ -21,3 +21,5 @@
 - **Blijft gelijk:** de inhoud van de regels; elke nieuwe sessie begint leeg.
 - **Risico:** klein; alleen het logbestand.
 - **Test:** de drie tests hierboven slagen.
+
+**Open werk:** `V-005.patch`, na `V-002.patch`. Gebouwd, niet geinstalleerd, wacht op ja van de eigenaar.

@@ -1,0 +1,130 @@
+diff --git a/Scripts/TarmacView/modules/tarmacview_core.lua b/Scripts/TarmacView/modules/tarmacview_core.lua
+index 334f6b3..6e73ecf 100644
+--- a/Scripts/TarmacView/modules/tarmacview_core.lua
++++ b/Scripts/TarmacView/modules/tarmacview_core.lua
+@@ -54,12 +54,16 @@ for k, v in pairs(DEFAULTS) do cfg[k] = v end
+ -- Debug log (only written when debug is on)
+ -- ---------------------------------------------------------------------------
+ local log_fh = nil
++local log_started = false      -- this session has written its log: add to it from now on
+ local function log(msg)
+     if not cfg.debug then return end
+     if not log_fh then
+-        log_fh = io.open(LOG_FILE, "w")
++        log_fh = io.open(LOG_FILE, log_started and "a" or "w")
+         if not log_fh then return end
+-        log_fh:write("TarmacView " .. VERSION .. " debug log " .. os.date("%Y-%m-%d %H:%M:%S") .. "\n")
++        if not log_started then
++            log_fh:write("TarmacView " .. VERSION .. " debug log " .. os.date("%Y-%m-%d %H:%M:%S") .. "\n")
++            log_started = true
++        end
+     end
+     log_fh:write(os.date("%H:%M:%S") .. "  " .. msg .. "\n")
+     log_fh:flush()
+@@ -394,6 +398,15 @@ local function release_view()
+     head_reset()
+ end
+ 
++-- one line a second: what TarmacView sees and does
++local function log_status(now)
++    if not cfg.debug or now < next_dbg then return end
++    next_dbg = now + 1
++    log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d straight=%s angle=%+.1f",
++        mode, dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
++        tostring(straight or "no"), current))
++end
++
+ local function frame_inner()
+     local now = dr_time[0]
+     local dt = last_time and (now - last_time) or 0
+@@ -440,6 +453,9 @@ local function frame_inner()
+             set_mode("yield")
+             keep_straight(now)      -- runway and air are still watched while waiting
+             if applied ~= 0 then last_written = psi end
++            rescan(now)
++            steer_input()           -- only read, for the log and the window
++            log_status(now)
+             return
+         end
+         set_mode(vr and "vr" or "standard view")
+@@ -464,12 +480,7 @@ local function frame_inner()
+         set_mode((dr_vr[0] == 1 and not cfg.use_vr) and "vr (off)" or "other view (off)")
+     end
+ 
+-    if cfg.debug and now >= next_dbg then
+-        next_dbg = now + 1
+-        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d straight=%s angle=%+.1f",
+-            mode, dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
+-            tostring(straight or "no"), current))
+-    end
++    log_status(now)
+ end
+ 
+ local frame_error_logged = false
+@@ -697,6 +708,7 @@ function tarmacview_build(w, x, y)
+     if not ok then
+         build_error = tostring(err)
+         logMsg("TarmacView window error: " .. build_error)
++        log("ERROR window: " .. build_error)
+     end
+ end
+ 
+diff --git a/tests/test_log.py b/tests/test_log.py
+index 539e4f3..beb47a4 100644
+--- a/tests/test_log.py
++++ b/tests/test_log.py
+@@ -3,7 +3,7 @@ import re
+ import pytest
+ 
+ from conftest import turn
+-from sim import GROUND, VIEW_TYPE
++from sim import GROUND, PSI, VIEW_TYPE, YAW
+ 
+ 
+ def test_the_log_starts_with_version_and_date(sim):
+@@ -54,3 +54,45 @@ def test_every_session_starts_a_fresh_log(sim):
+     sim.quit()
+     sim.load()
+     assert " yaw=" not in sim.log
++
++
++@pytest.mark.parametrize("how", ["off_on", "defaults"])
++def test_the_log_keeps_the_whole_session(sim, how):
++    turn(sim, 0.5, seconds=2)
++    sim.command()
++    if how == "off_on":
++        sim.click("Debug log (TarmacView_debug.log)", False)
++        sim.click("Debug log (TarmacView_debug.log)", True)
++    else:
++        sim.click("Defaults")
++        sim.run(2)
++    assert "loaded, folder:" in sim.log and " yaw=+0.50 " in sim.log
++    assert sim.log.count("debug log ") == 1
++
++
++def test_a_line_each_second_while_waiting_with_what_it_sees(new_sim):
++    new_sim.settings(smooth_sec=0, yield_s=5)
++    sim = new_sim.load()
++    turn(sim, seconds=2)
++    sim.set(PSI, 90)
++    sim.frame()
++    sim.set(YAW, -0.5)
++    sim.run(3)
++    lines = [l for l in sim.log.splitlines() if " yield yaw=" in l]
++    assert 2 <= len(lines) <= 4
++    assert " yaw=-0.50 " in lines[-1] and lines[-1].endswith("angle=+0.0")
++
++
++def test_a_window_error_is_written_once(sim):
++    sim.command()
++    sim.lua.execute("imgui.Checkbox = function() error('bad widget') end")
++    sim.draw()
++    sim.draw()
++    assert sim.log.count("bad widget") == 1 and "bad widget" in sim.xplane_log[0]
++
++
++def test_a_log_that_cannot_be_written_does_not_stop_the_view(new_sim):
++    new_sim.log_file.mkdir()                  # a folder where the file should be
++    new_sim.settings(smooth_sec=0)
++    new_sim.load()
++    assert turn(new_sim, seconds=2) == pytest.approx(15) and new_sim.xplane_log == []

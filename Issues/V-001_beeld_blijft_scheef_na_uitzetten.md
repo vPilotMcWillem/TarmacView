@@ -15,3 +15,5 @@
 - **Blijft gelijk:** meekijken, X-Camera, andere beelden (buiten, 2D), alle instellingen.
 - **Risico:** klein; raakt alleen het moment van uitzetten.
 - **Test:** de twee tests hierboven slagen; daarna in X-Plane in een bocht uitzetten.
+
+**Open werk:** `V-001.patch`. Gebouwd, niet geinstalleerd, wacht op ja van de eigenaar. Volgorde van inlezen: V-001, V-002, V-005. Los voorstel, nog niet beslist: `V-001_extra_recht_bij_herladen.patch`.

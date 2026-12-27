@@ -1,0 +1,114 @@
+diff --git a/Scripts/TarmacView/modules/tarmacview_core.lua b/Scripts/TarmacView/modules/tarmacview_core.lua
+index 2a52167..a99ae93 100644
+--- a/Scripts/TarmacView/modules/tarmacview_core.lua
++++ b/Scripts/TarmacView/modules/tarmacview_core.lua
+@@ -374,6 +374,18 @@ end
+ 
+ local function head_reset() applied, last_written = 0, nil end
+ 
++-- take our turn out of the cockpit view, unless something else moved the head since (that is the new base)
++local function release_view()
++    if applied ~= 0 and dr_external[0] ~= 1 and dr_viewtype[0] == VIEW_3D_COCKPIT then
++        local psi = dr_psi[0]
++        -- in VR the headset always moves the head: our turn is still in there
++        if dr_vr[0] == 1 or math.abs((psi - last_written + 180) % 360 - 180) <= 0.01 then
++            dr_psi[0] = psi - applied
++        end
++    end
++    head_reset()
++end
++
+ local function frame_inner()
+     local now = dr_time[0]
+     local dt = last_time and (now - last_time) or 0
+@@ -383,7 +395,7 @@ local function frame_inner()
+ 
+     if not cfg.enabled then
+         if mode == "x-camera" and off_ref then XPLMSetDataf(off_ref, 0) end
+-        current = 0 head_reset() set_mode("off")
++        current = 0 release_view() set_mode("off")
+         return
+     end
+ 
+@@ -423,7 +435,7 @@ local function frame_inner()
+         end
+     else
+         current = 0
+-        head_reset()
++        if not cfg.use_standard then release_view() else head_reset() end
+         set_mode((dr_vr[0] == 1 and not cfg.use_vr) and "vr (off)" or "other view (off)")
+     end
+ 
+diff --git a/tests/test_switched_off.py b/tests/test_switched_off.py
+index e28e0c5..44b73fb 100644
+--- a/tests/test_switched_off.py
++++ b/tests/test_switched_off.py
+@@ -1,6 +1,7 @@
+ import pytest
+ 
+ from conftest import turn
++from sim import EXTERNAL, PSI, VIEW_TYPE, VR
+ from sim import GROUND, XCAM_ID, XCAM_OFFSET, YAW, YAWRATE
+ 
+ 
+@@ -33,3 +34,60 @@ def test_switching_off_during_a_turn_puts_the_view_back(quick):
+     quick.click("Enabled", False)
+     quick.run(1)
+     assert quick.heading == pytest.approx(0)
++
++
++def switch_off(sim, label="Enabled"):
++    sim.command()
++    sim.click(label, False)
++
++
++def test_unticking_the_standard_view_during_a_turn_puts_the_view_back(quick):
++    turn(quick)
++    switch_off(quick, "Standard 3D cockpit view")
++    quick.run(1)
++    assert quick.heading == pytest.approx(0)
++
++
++def test_it_stays_back_from_where_the_user_looked(quick):
++    quick.set(PSI, 350.0)
++    turn(quick)
++    switch_off(quick)
++    quick.run(1)
++    assert quick.get(PSI) == pytest.approx(350)
++
++
++def test_switching_off_while_the_user_moves_the_view_leaves_it(quick):
++    turn(quick)
++    switch_off(quick)
++    quick.set(PSI, 90.0)
++    quick.run(1)
++    assert quick.heading == pytest.approx(90)
++
++
++@pytest.mark.parametrize("dataref, value", [(EXTERNAL, 1), (VIEW_TYPE, 1000)])
++@pytest.mark.parametrize("label", ["Enabled", "Standard 3D cockpit view"])
++def test_switching_off_in_another_view_does_not_write_into_it(quick, dataref, value, label):
++    turn(quick)
++    switch_off(quick, label)
++    quick.set(dataref, value)
++    before = len(quick.writes())
++    quick.run(1)
++    assert len(quick.writes()) == before
++
++
++def test_switching_off_in_vr_takes_the_turn_away_while_the_headset_moves(new_sim):
++    new_sim.settings(smooth_sec=0, use_vr=True)
++    sim = new_sim.load()
++    sim.set(VR, 1)
++    turn(sim)
++    switch_off(sim)
++    sim.set(PSI, sim.get(PSI) + 3)
++    sim.frame()
++    assert sim.heading == pytest.approx(3)
++
++
++def test_switching_off_while_the_sim_is_paused(quick):
++    turn(quick)
++    switch_off(quick)
++    quick.frame(0)
++    assert quick.heading == pytest.approx(0)
