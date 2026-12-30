@@ -74,6 +74,7 @@ Tekenen: alles wat dit onderdeel in X-Plane op het scherm zet, is getekend met O
 - E4: TarmacView voegt alleen zijn eigen draai toe en haalt die er weer af.
 - E5: Volgtijd 0,35 s (0 = direct, hoger = trager); curve 1 is recht evenredig, hoger is rustiger rond het midden; 'Invert direction' draait de kant om; na een hapering springt het beeld niet.
 - E6: Richtingsroer, tiller ('Nosewheel Tiller', omgekeerde as telt omgekeerd), neuswielhoek (bij een stuurhoek van meer dan 1 graad) en draaisnelheid (12 graden/s is vol). Draait het neuswiel, dan bepaalt dat de kant van de tiller. Een andere as of ander toestel telt binnen 2 s.
+- E7: Rijdt TarmacPilot (TaxiBot met sturen op Auto, of ATD), dan reageert het beeld niet op het volgen van de lijn en beweegt het vloeiend (eigenaar, 29-12-2026). Voorlopig, eigen invulling van Claude: alleen de draaisnelheid telt, dode zone 0,08, speling 1,5 graad, twee filters van 0,6 s; verzet iets het hoofd, dan valt het beeld niet terug naar 0.
 
 ## Uiterlijk
 

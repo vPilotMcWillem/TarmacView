@@ -314,6 +314,67 @@ local function steer_input()
 end
 
 -- ---------------------------------------------------------------------------
+-- TarmacPilot drives (TaxiBot steering Auto, or ATD): its route file is fresh and a steering override is on.
+-- TaxiBot with steering Manual is the pilot's own steering. Without the file everything is as usual.
+-- ---------------------------------------------------------------------------
+local PILOT_ROUTE = SYS .. "Output/TarmacPilot/taxi_route.json"
+local PILOT_PRF = SYS .. "Output/preferences/TarmacPilot.prf"
+local PILOT_FRESH_S = 5
+local OVERRIDES = { "sim/operation/override/override_wheel_steer", "sim/operation/override/override_joystick_heading",
+    "AirbusFBW/TillerInputOverride", "laminar/B738/nosewheel_steer_override" }
+-- Measured ride: straight |turn| stays within 0.04, in a bend it wobbles 0.27..0.56 (some 3.5 deg of view):
+local PILOT_DEADZONE = 0.08  -- about 1 deg/s: line corrections give 0
+local PILOT_PLAY_DEG = 1.5   -- the target stays put while the turn rate wobbles less than this
+local PILOT_SMOOTH_S = 0.6   -- two filters in a row, so the speed of the view builds up and dies down gradually
+local PILOT_BLEND_S = 2      -- after TarmacPilot stops driving: back to the own follow speed over this time
+
+local override_refs = {}
+local pilot = false          -- TarmacPilot drives now
+local pilot_t = nil          -- newest "t" seen in the route file
+local pilot_manual = false   -- TaxiBot pulls and the pilot steers it
+local next_pilot_read = 0
+
+local function read_text(path)
+    local fh = io.open(path, "r")
+    if not fh then return nil end
+    local text = fh:read("*a")
+    fh:close()
+    return text
+end
+
+local function read_pilot()
+    local text = read_text(PILOT_ROUTE)
+    local t = text and text:match("^%s*{.*}%s*$") and tonumber(text:match('"t"%s*:%s*([%d%.]+)'))
+    if not t then pilot_t, pilot_manual = nil, false return end
+    -- TarmacPilot writes t = 0 for a moment to hide a route: that does not undo a fresh one
+    pilot_t = math.max(t, pilot_t or 0)
+    pilot_manual = false
+    if text:match('"taxibot"%s*:%s*"on"') then
+        local prf = read_text(PILOT_PRF)
+        pilot_manual = prf ~= nil and ("\n" .. prf):match("\ntaxibot_manual 1") ~= nil
+    end
+end
+
+local function override_on()
+    for _, name in ipairs(OVERRIDES) do
+        local ref = override_refs[name]
+        if ref and XPLMGetDatai(ref) == 1 then return true end
+    end
+    return false
+end
+
+local function pilot_update(now)
+    local read = now >= next_pilot_read
+    if read then
+        next_pilot_read = now + 1
+        for _, name in ipairs(OVERRIDES) do override_refs[name] = override_refs[name] or XPLMFindDataRef(name) end
+    end
+    local on = override_on()
+    if read and on and not pcall(read_pilot) then pilot_t = nil end
+    pilot = on and pilot_t ~= nil and os.time() - pilot_t <= PILOT_FRESH_S and not pilot_manual
+end
+
+-- ---------------------------------------------------------------------------
 -- Target angle
 -- ---------------------------------------------------------------------------
 local current = 0
@@ -321,6 +382,11 @@ local hold_until = 0
 local on_runway = nil        -- name of the runway, or nil
 local next_rwy = 0
 local straight = nil         -- why the view stays straight: "air", the runway, "speed", "wait" or nil
+local lag = 0                -- first of the two filters while TarmacPilot drives
+local held = 0               -- target while TarmacPilot drives
+local soft = 0               -- follow time of the two filters; 0 = the usual single filter
+
+local function view_reset() current, lag, held, soft = 0, 0, 0, 0 end
 
 -- The view only turns while taxiing: never in the air and never on a runway.
 local function keep_straight(now)
@@ -344,18 +410,39 @@ end
 
 local function compute_target(now)
     rescan(now)
-    if keep_straight(now) then return 0 end
+    if keep_straight(now) then held = 0 return 0 end
     local r = steer_input()
-    if math.abs(r) <= cfg.deadzone then return 0 end
+    local zone = cfg.deadzone
+    if pilot then                 -- only the real turn of the aircraft, starting at 0 at the edge of the dead zone
+        r = cfg.use_turn and math.max(-1, math.min(1, dbg.turn)) or 0
+        zone = math.max(zone, PILOT_DEADZONE)
+    end
+    if math.abs(r) <= zone then held = 0 return 0 end
     local s = (r > 0) and 1 or -1
-    local target = s * (math.abs(r) ^ cfg.curve) * cfg.max_deg
+    local a = math.abs(r)
+    if pilot then a = (a - zone) / (1 - zone) end
+    local target = s * (a ^ cfg.curve) * cfg.max_deg
     if cfg.invert then target = -target end
+    if pilot then
+        held = math.max(target - PILOT_PLAY_DEG, math.min(target + PILOT_PLAY_DEG, held))
+        return held
+    end
     return target
 end
 
 local function smooth(target, dt)
-    local k = (cfg.smooth_sec > 0.001) and math.min(1, dt / cfg.smooth_sec) or 1
-    current = current + (target - current) * k
+    if pilot then soft = PILOT_SMOOTH_S
+    else soft = math.max(0, soft - dt * PILOT_SMOOTH_S / PILOT_BLEND_S) end
+    local tau = math.max(cfg.smooth_sec, soft)
+    local k = (tau > 0.001) and math.min(1, dt / tau) or 1
+    if soft > 0 then
+        lag = lag + (target - lag) * k
+        current = current + (lag - current) * k
+    else
+        current = current + (target - current) * k
+        lag = current
+    end
+    if not pilot then held = current end
 end
 
 -- ---------------------------------------------------------------------------
@@ -383,9 +470,10 @@ local function frame_inner()
 
     if not cfg.enabled then
         if mode == "x-camera" and off_ref then XPLMSetDataf(off_ref, 0) end
-        current = 0 head_reset() set_mode("off")
+        view_reset() head_reset() set_mode("off")
         return
     end
+    pilot_update(now)
 
     -- 1. X-Camera with the configured Script ID
     if cfg.use_xcamera and id_ref and off_ref and XPLMGetDatai(id_ref) == cfg.xcamera_id then
@@ -401,8 +489,12 @@ local function frame_inner()
         -- in VR the headset moves the head all the time: no yield there
         if not vr and last_written and math.abs((psi - last_written + 180) % 360 - 180) > 0.01 then
             -- something else moved the head: that becomes the new base, back off briefly
-            head_reset()
-            current = 0
+            if pilot then    -- our own turn stays known: the view goes on from here and ends on the new base
+                last_written, lag = psi, current
+            else
+                head_reset()
+                view_reset()
+            end
             yield_until = now + cfg.yield_s
             log("yield: head moved by something else")
         end
@@ -422,15 +514,15 @@ local function frame_inner()
             last_written = (applied ~= 0) and new_psi or nil
         end
     else
-        current = 0
+        view_reset()
         head_reset()
         set_mode((dr_vr[0] == 1 and not cfg.use_vr) and "vr (off)" or "other view (off)")
     end
 
     if cfg.debug and now >= next_dbg then
         next_dbg = now + 1
-        log(string.format("%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d straight=%s angle=%+.1f",
-            mode, dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
+        log(string.format("%s%s yaw=%+.2f tiller=%+.2f wheel=%+.2f turn=%+.2f gs=%.0fkt ground=%d straight=%s angle=%+.1f",
+            mode, pilot and " pilot" or "", dbg.yaw, dbg.tiller, dbg.wheel, dbg.turn, dr_gs[0] * MS_TO_KT, dr_ground[0],
             tostring(straight or "no"), current))
     end
 end
@@ -460,14 +552,14 @@ local function abgr(hex)
 end
 local BRAND = {
     ink = 0xEDFAFF, grey = 0xB3BCBD, yellow = 0xFFB323, edge = 0x2C4170, navy = 0x16243F,
-    blue = 0x1E8CFF, blue_light = 0x5FD3FF, blue_dark = 0x0F5FD6, route_a = 0x0FB5E8,
+    blue_light = 0x5FD3FF, blue_dark = 0x0F5FD6, route_b = 0x3D8BFF, slate = 0x4A5568,
+    panel_hi = 0x1E2C4A, panel_blue = 0x1E3A66,
 }
 local STYLE = {   -- ImGui colour name -> brand colour
     { "Text", "ink" }, { "TextDisabled", "grey" }, { "Border", "edge" }, { "Separator", "edge" },
-    { "FrameBg", "navy" }, { "FrameBgHovered", "edge" }, { "FrameBgActive", "blue_dark" },
-    { "CheckMark", "blue_light" }, { "SliderGrab", "blue" }, { "SliderGrabActive", "blue_light" },
-    { "Button", "blue_dark" }, { "ButtonHovered", "blue" }, { "ButtonActive", "route_a" },
-    { "Header", "edge" }, { "HeaderHovered", "blue_dark" }, { "HeaderActive", "blue" },
+    { "FrameBg", "panel_hi" }, { "FrameBgHovered", "panel_blue" }, { "FrameBgActive", "blue_dark" },
+    { "CheckMark", "route_b" }, { "SliderGrab", "route_b" }, { "SliderGrabActive", "blue_light" },
+    { "Button", "panel_hi" }, { "ButtonHovered", "panel_blue" }, { "ButtonActive", "blue_dark" },
 }
 local styled = 0
 local function push_color(name, brand)
@@ -520,6 +612,30 @@ local function unload_icons()
     tex = {}
 end
 
+-- The look of the TarmacSync window: dark blue behind it, a blue bar per group, a thin line around
+-- every control. Only decoration: a FlyWithLua without these drawing calls shows the window without it.
+local BAR_H = 30
+local function corner()           -- where the next control comes, in screen pixels
+    local ok, x, y = pcall(function() return imgui.GetCursorScreenPos() end)
+    if ok and type(x) == "number" and type(y) == "number" then return x, y end
+end
+local function fill(x1, y1, x2, y2, brand, round)
+    pcall(function() imgui.DrawList_AddRectFilled(x1, y1, x2, y2, abgr(BRAND[brand]), round) end)
+end
+local function outline(x, y, width, brand)      -- width nil: a square (checkbox)
+    if not x then return end
+    pcall(function()
+        local h = imgui.GetFontSize() + 6           -- the height of an ImGui control
+        imgui.DrawList_AddRect(x, y, x + (width or h), y + h, abgr(BRAND[brand]), 0)
+    end)
+end
+local function background()
+    local x, y = corner()
+    local ok, wide = pcall(function() return imgui.GetWindowWidth() end)
+    -- 8 = the margin of an ImGui window; far down, so that it also covers a scrolled window
+    if x and ok then fill(x - 8, y - 8, x - 8 + wide, y + 4000, "navy", 0) end
+end
+
 local function icon(key)
     if not tex[key] then return false end
     imgui.Image(tex[key], ICON_PX, ICON_PX)
@@ -529,25 +645,32 @@ local function icon(key)
     return true
 end
 local function heading(key, text)
-    imgui.Spacing()
-    icon(key)
-    if push_color("Text", "yellow") then
-        imgui.TextUnformatted(text)
-        imgui.PopStyleColor(1)
-    else
-        imgui.TextUnformatted(text)
+    local x, y = corner()
+    local ok, top, wide = pcall(function() return imgui.GetCursorPosY(), imgui.GetWindowWidth() end)
+    local bar = x ~= nil and ok and type(top) == "number"
+    if bar then
+        fill(x - 4, y, x - 12 + wide, y + BAR_H, "panel_blue", 4)
+        imgui.SetCursorPosX(14)
+        imgui.SetCursorPosY(top + (BAR_H - ICON_PX) / 2)
     end
+    if not icon(key) and bar then imgui.SetCursorPosY(top + 8) end
+    imgui.TextUnformatted(text)
+    if bar then imgui.SetCursorPosY(top + BAR_H + 4) end
 end
 
 local imgui_slider_width = 175
 local function slider(label, key, lo, hi, fmt)
+    local x, y = corner()
     imgui.PushItemWidth(imgui_slider_width)
     local changed, v = imgui.SliderFloat(label, cfg[key], lo, hi, fmt)
     imgui.PopItemWidth()
+    outline(x, y, imgui_slider_width, "slate")
     if changed then cfg[key] = v dirty = true end
 end
 local function check(label, key)
+    local x, y = corner()
     local changed, v = imgui.Checkbox(label, cfg[key])
+    outline(x, y, nil, "slate")
     if changed then
         cfg[key] = v dirty = true
         if key == "debug" then
@@ -578,7 +701,19 @@ local function footer()
     if grey then imgui.PopStyleColor(1) end
 end
 
+local function button(label)
+    local x, y = corner()
+    local clicked = imgui.Button(label)
+    local ok, wide = pcall(function() return imgui.CalcTextSize(label) end)
+    if ok and type(wide) == "number" then outline(x, y, wide + 8, "route_b") end
+    return clicked
+end
+
+local SAVED_S = 3.0               -- "saved!" stays this long (as in TarmacSync)
+local saved_at = nil              -- when Save last wrote the file
+
 local function build_inner()
+    background()
     icon("app")
     imgui.TextUnformatted("TarmacView " .. VERSION)
     imgui.SameLine()
@@ -620,17 +755,22 @@ local function build_inner()
     check("Also in VR", "use_vr")
     slider("Yield to mouse/head tracking (s)", "yield_s", 0.2, 5, "%.1f")
     check("X-Camera", "use_xcamera")
+    local x, y = corner()
     imgui.PushItemWidth(imgui_slider_width)
     local changed, v = imgui.SliderInt("X-Camera Script ID", math.floor(cfg.xcamera_id), 1, 999, "%d")
     imgui.PopItemWidth()
+    outline(x, y, imgui_slider_width, "slate")
     if changed then cfg.xcamera_id = v dirty = true end
     imgui.Separator()
 
     check("Debug log (TarmacView_debug.log)", "debug")
     imgui.Spacing()
-    if imgui.Button("Save") then save_ini() dirty = false end
+    if button("Save") then
+        if save_ini() then saved_at = dr_time[0] end
+        dirty = false
+    end
     imgui.SameLine()
-    if imgui.Button("Defaults") then
+    if button("Defaults") then
         for k, d in pairs(DEFAULTS) do cfg[k] = d end
         log_close()
         dirty = true
@@ -639,6 +779,12 @@ local function build_inner()
         imgui.SameLine()
         if push_color("Text", "yellow") then
             imgui.TextUnformatted("(not saved)")
+            imgui.PopStyleColor(1)
+        end
+    elseif saved_at and dr_time[0] - saved_at < SAVED_S then
+        imgui.SameLine()
+        if push_color("Text", "yellow") then
+            imgui.TextUnformatted("saved!")
             imgui.PopStyleColor(1)
         end
     end
@@ -671,6 +817,7 @@ end
 
 function tarmacview_show()
     if wnd then return end
+    saved_at = nil
     load_icons()
     wnd = float_wnd_create(490, 815, 1, true)
     float_wnd_set_title(wnd, "TarmacView " .. VERSION)

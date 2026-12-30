@@ -1,5 +1,12 @@
 TarmacView changelog
 
+next version
+
+Improved
+- Smoother view in bends with TarmacPilot, for a calmer ride
+- Settings in the same style as TarmacSync, easier to use
+- Small bug fixes for a better experience
+
 2.4 (2026-12-25)
 - The view always stays straight ahead on a runway: during line-up, on the takeoff and landing roll and when you cross a runway, also at low speed. Until now only the ground speed (35 kt) decided.
 - The view never turns in the air, at any height.

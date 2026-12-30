@@ -32,7 +32,8 @@ end
 function logMsg(text) FAKE.logmsg[#FAKE.logmsg + 1] = tostring(text) end
 
 local OPTIONAL = { ["SRS/X-Camera/integration/effect_script_id"] = true,
-    ["SRS/X-Camera/integration/effect_script_heading_offset"] = true, ["actaxi/on_runway"] = true }
+    ["SRS/X-Camera/integration/effect_script_heading_offset"] = true, ["actaxi/on_runway"] = true,
+    ["AirbusFBW/TillerInputOverride"] = true, ["laminar/B738/nosewheel_steer_override"] = true }
 function XPLMFindDataRef(name)
     if OPTIONAL[name] and not FAKE.optional[name] then return nil end
     return name
