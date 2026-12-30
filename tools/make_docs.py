@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 import markdown
 
@@ -62,6 +63,20 @@ def prepare(md):
     return "\n".join(out)
 
 
+def finished(args):
+    """Chrome can return before the file is written: wait until it is there and no longer grows."""
+    target = next((a.split("=", 1)[1] for a in args if a.startswith(("--screenshot=", "--print-to-pdf="))), None)
+    size, end = -1, time.time() + 60
+    while target and time.time() < end:
+        now = os.path.getsize(target) if os.path.isfile(target) else 0
+        if now and now == size:
+            return
+        size = now
+        time.sleep(0.5)
+    if target:
+        raise SystemExit("Chrome did not make " + target)
+
+
 def chrome(html, *args):
     """Render html from inside Documentation, so its relative links work."""
     if not CHROME:
@@ -70,9 +85,13 @@ def chrome(html, *args):
     with open(page, "w", encoding="utf-8") as fh:
         fh.write(html)
     try:
+        for a in args:
+            if a.startswith(("--screenshot=", "--print-to-pdf=")) and os.path.isfile(a.split("=", 1)[1]):
+                os.remove(a.split("=", 1)[1])
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
             subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--user-data-dir=" + profile, "--virtual-time-budget=8000",
                             *args, "file:///" + page.replace(os.sep, "/").lstrip("/")], check=True, capture_output=True, timeout=120)
+            finished(args)
     finally:
         os.remove(page)
 
@@ -109,17 +128,19 @@ def main(brand):
     page = page.replace("{{wordmark}}", uri(os.path.join(brand, WORDMARK)))
     chrome(page, "--window-size=1680,1160", "--force-device-scale-factor=2", "--screenshot=" + os.path.join(PICS, "TarmacView_Infographic.png"))
 
-    with open(os.path.join(DOC, "TarmacView_MANUAL.md"), encoding="utf-8") as fh:
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-3"}}, tab_length=3)
-        body = md.convert(prepare(fh.read()))
-    contents = '<div class="contents"><h2 class="contents-title">Contents</h2>' + md.toc + "</div>"
-    cover = ('<div class="cover"><img class="photo" src="%s"><h2>User manual</h2><p>Version %s · for X-Plane 12 with FlyWithLua NG</p></div>'
-             % (uri(os.path.join(brand, "TarmacView", "banner", "TarmacView_thumbnail.jpg")), version()))
-    chrome('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TarmacView for X-Plane 12 — User Manual</title>'
-           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400;1,800&display=block"><style>' + CSS + "</style></head><body>"
-           + cover + '<div class="info"><img src="../docs/TarmacView_Infographic.png"></div>'
-           + contents + body + "<footer>TarmacView · part of TarmacXP · github.com/vPilotMcWillem/TarmacView</footer></body></html>",
-           "--no-pdf-header-footer", "--generate-pdf-document-outline", "--print-to-pdf=" + os.path.join(HERE, "Scripts", "TarmacView", "TarmacView_Guide.pdf"))
+    for source, target, title in (("TarmacView_MANUAL.md", "TarmacView_Guide.pdf", "User manual"),
+                                  ("TarmacView_INSTALL.md", "TarmacView_Install_Guide.pdf", "Installation and settings")):
+        with open(os.path.join(DOC, source), encoding="utf-8") as fh:
+            md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"], extension_configs={"toc": {"toc_depth": "2-3"}}, tab_length=3)
+            body = md.convert(prepare(fh.read()))
+        contents = '<div class="contents"><h2 class="contents-title">Contents</h2>' + md.toc + "</div>"
+        cover = ('<div class="cover"><img class="photo" src="%s"><h2>%s</h2><p>Version %s · for X-Plane 12 with FlyWithLua NG</p></div>'
+                 % (uri(os.path.join(brand, "TarmacView", "banner", "TarmacView_thumbnail.jpg")), title, version()))
+        chrome('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TarmacView for X-Plane 12 — ' + title + '</title>'
+               '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;0,800;1,400;1,800&display=block"><style>' + CSS + "</style></head><body>"
+               + cover + ('<div class="info"><img src="../docs/TarmacView_Infographic.png"></div>' if source == "TarmacView_MANUAL.md" else "")
+               + contents + body + "<footer>TarmacView · part of TarmacXP · github.com/vPilotMcWillem/TarmacView</footer></body></html>",
+               "--no-pdf-header-footer", "--generate-pdf-document-outline", "--print-to-pdf=" + os.path.join(HERE, "Scripts", "TarmacView", target))
     print("infographic and guide made")
 
 
